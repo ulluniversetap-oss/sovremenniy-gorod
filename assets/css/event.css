@@ -460,8 +460,8 @@ html,body{background:var(--dk)}
 .back:hover{opacity:1;transform:translateX(-4px)}
 .etag{display:inline-block;font-size:12px;font-weight:400;padding:5px 11px;background:rgba(239,239,237,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:clamp(18px,2vw,28px)}
 .edate{display:flex;align-items:baseline;gap:clamp(12px,1.4vw,22px);margin-bottom:clamp(14px,1.6vw,24px)}
-.edate b{font-size:clamp(56px,6.4vw,104px);font-weight:300;letter-spacing:-.07em;line-height:.8}
-.edate span{font-size:clamp(16px,1.4vw,22px);font-weight:300;letter-spacing:-.03em;opacity:.8}
+.edate b{font-size:clamp(42px,4.8vw,78px);font-weight:400;letter-spacing:-.07em;line-height:.8}
+.edate span{font-size:clamp(16px,1.4vw,22px);font-weight:400;letter-spacing:-.03em;opacity:.8}
 .ehero h1{font-size:clamp(34px,4.6vw,78px);line-height:1;max-width:min(100%,28ch);text-wrap:balance}
 .ebody{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,720px);gap:clamp(32px,7vw,120px);padding:clamp(48px,6vw,96px) var(--gx) clamp(56px,7vw,104px)}
 .facts{display:flex;flex-direction:column;gap:6px;align-self:start;position:sticky;top:110px}
@@ -494,6 +494,6 @@ html,body{background:var(--dk)}
   .ehero{min-height:max(520px,82vh)}
   .ehero-in{padding-top:104px}
   .emore .grid{grid-template-columns:1fr}
-  .edate b{font-size:64px}
+  .edate b{font-size:48px}
 }
 
