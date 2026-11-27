@@ -118,9 +118,10 @@
   }
 
   /* ---------- карточки ---------- */
+function evThumb(e){return e.img?e.img.replace(/\.[a-z]+$/i,'-600.jpg'):(e.z&&e.z!=='all'?'zhk-photos/'+e.z+'-600.webp?v=2':'')}
   function card(e,first){
-    var d=P(e.date),all=e.z==='all',lab=all?'Во всех дворах':NAME[e.z];
-    var ph=all?'':'<img src="zhk-photos/'+e.z+'-600.webp?v=2" alt="" loading="lazy" decoding="async">';
+    var d=P(e.date),th=evThumb(e),all=!th&&e.z==='all',lab=e.z==='all'?'Во всех дворах':NAME[e.z];
+    var ph=th?'<img src="'+esc(th)+'" alt="" loading="lazy" decoding="async">':'';
     var pillTag=(first&&state.p==='up')?'<em>ближайшее</em>':'';
     return '<a class="card'+(all?' all':'')+'" href="event.html?id='+e.id+'">'+ph+
       '<div class="tp"><span>'+esc(lab)+'</span>'+pillTag+'</div>'+

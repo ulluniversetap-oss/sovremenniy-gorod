@@ -105,6 +105,10 @@ select{width:100%;background:#121516;border:1px solid var(--line);border-radius:
       <input id="eTitle" type="text" placeholder="Например: Осенняя ярмарка во дворе">
       <label for="ePlace">Место</label>
       <input id="ePlace" type="text" placeholder="Например: Центральный двор">
+      <label for="eImg">Своё фото мероприятия (необязательно)</label>
+      <input id="eImg" type="file" accept="image/*">
+      <p class="hint" id="eImgNote">Если не выбрать, будет фото выбранного ЖК. Для «Все ЖК» без фото останется нейтральная плашка.</p>
+      <label style="display:none;color:var(--ink);margin-bottom:14px" id="eImgDelWrap"><input type="checkbox" id="eImgDel" style="width:auto;margin:0 8px 0 0;vertical-align:middle">Убрать своё фото (вернуть фото ЖК)</label>
       <label for="eLead">Короткое описание (необязательно)</label>
       <textarea id="eLead" style="min-height:60px"></textarea>
       <label for="eBody">Подробный текст (необязательно; абзацы разделяйте пустой строкой)</label>
@@ -156,7 +160,8 @@ var ZHK=[['all','Все ЖК'],['geroi','Герои поколений'],['novy'
 var ZN={};ZHK.forEach(function(z){ZN[z[0]]=z[1]});
 var $=function(s){return document.querySelector(s)};
 var token=localStorage.getItem('sg_admin_token')||'';
-var D={news:{path:'news.json',items:[],sha:null,edit:-1},events:{path:'events.json',items:[],sha:null,edit:-1},docs:{path:'docs.json',items:[],sha:null,edit:-1,del:[]}};
+var D={news:{path:'news.json',items:[],sha:null,edit:-1},events:{path:'events.json',items:[],sha:null,edit:-1},docs:{path:'docs.json',items:[],sha:null,edit:-1,del:[]}}
+D.events.del=[];;
 
 function api(path,opts){
   opts=opts||{};
@@ -242,13 +247,13 @@ function renderEvents(){
   if(!items.length){box.innerHTML='<p class="hint">Мероприятий нет — добавьте первое выше.</p>';return}
   box.innerHTML=items.map(function(n,i){return [n,i]}).sort(function(a,b){return (b[0].date||'')<(a[0].date||'')?-1:1}).map(function(p){
     var n=p[0],i=p[1];
-    return '<div class="item"><div class="meta"><div class="d">'+esc(n.date)+' · '+esc(n.time)+'–'+esc(n.end)+'</div><b>'+esc(n.t)+'</b><p>'+esc(ZN[n.z]||n.z)+' · '+esc(n.place)+'</p></div><div class="act"><button class="btn-sec" data-edit="'+i+'">Править</button><button class="btn-bad" data-del="'+i+'">Удалить</button></div></div>';
+    return '<div class="item"><div class="meta"><div class="d">'+esc(n.date)+' · '+esc(n.time)+'–'+esc(n.end)+'</div><b>'+esc(n.t)+'</b><p>'+esc(ZN[n.z]||n.z)+' · '+esc(n.place)+(n.img||n._f?' · своё фото':'')+'</p></div><div class="act"><button class="btn-sec" data-edit="'+i+'">Править</button><button class="btn-bad" data-del="'+i+'">Удалить</button></div></div>';
   }).join('');
 }
 function eReset(){
   D.events.edit=-1;$('#eFormTitle').textContent='Новое мероприятие';
   ['#eDate','#eTime','#eEnd','#eTitle','#ePlace','#eLead','#eBody','#eListTitle','#eList'].forEach(function(s){$(s).value=''});
-  $('#eZ').value='all';$('#eAdd').textContent='Добавить мероприятие';$('#eCancel').style.display='none';
+  $('#eZ').value='all';$('#eImg').value='';$('#eImgDel').checked=false;$('#eImgDelWrap').style.display='none';$('#eImgNote').textContent=IMGNOTE;$('#eAdd').textContent='Добавить мероприятие';$('#eCancel').style.display='none';
 }
 $('#eAdd').addEventListener('click',function(){
   var f={date:$('#eDate').value,time:$('#eTime').value,end:$('#eEnd').value,t:$('#eTitle').value.trim(),place:$('#ePlace').value.trim()};
@@ -257,6 +262,10 @@ $('#eAdd').addEventListener('click',function(){
   var id=old?old.id:d.items.reduce(function(m,e){return Math.max(m,+e.id+1||0)},0);
   var e={id:id,date:f.date,z:$('#eZ').value,t:f.t,time:f.time,end:f.end,place:f.place};
   var lead=$('#eLead').value.trim(),body=$('#eBody').value.split(/\n\s*\n/).map(function(x){return x.trim()}).filter(Boolean),lst=$('#eList').value.split('\n').map(function(x){return x.trim()}).filter(Boolean),lt=$('#eListTitle').value.trim();
+  if(old&&old.img)e.img=old.img;
+  var pf=$('#eImg').files[0];
+  if(pf){if(old&&old.img)d.del.push(old.img,thumbPath(old.img));delete e.img;e._f=pf}
+  else if(old&&old.img&&$('#eImgDel').checked){d.del.push(old.img,thumbPath(old.img));delete e.img}
   if(lead)e.lead=lead;if(body.length)e.body=body;if(lst.length){e.list=lst;if(lt)e.listTitle=lt}
   if(old)d.items[d.edit]=e;else d.items.push(e);
   eReset();renderEvents();setStatus($('#eStatus'),'Добавлено локально — нажмите «Сохранить на сайте».');
@@ -268,11 +277,60 @@ $('#eListBox').addEventListener('click',function(ev){
     var n=d.items[+ei];d.edit=+ei;$('#eFormTitle').textContent='Редактирование мероприятия';
     $('#eDate').value=n.date||'';$('#eTime').value=n.time||'';$('#eEnd').value=n.end||'';$('#eZ').value=n.z||'all';$('#eTitle').value=n.t||'';$('#ePlace').value=n.place||'';
     $('#eLead').value=n.lead||'';$('#eBody').value=(n.body||[]).join('\n\n');$('#eListTitle').value=n.listTitle||'';$('#eList').value=(n.list||[]).join('\n');
+    $('#eImg').value='';$('#eImgDel').checked=false;$('#eImgDelWrap').style.display=n.img?'block':'none';$('#eImgNote').textContent=n.img?'Сейчас загружено своё фото. Выберите новый файл, только если нужно заменить.':IMGNOTE;
     $('#eAdd').textContent='Сохранить правку';$('#eCancel').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'});
   }
-  if(di!=null&&confirm('Удалить мероприятие?')){d.items.splice(+di,1);renderEvents();setStatus($('#eStatus'),'Удалено локально — нажмите «Сохранить на сайте».')}
+  if(di!=null&&confirm('Удалить мероприятие?')){var rm=d.items.splice(+di,1)[0];if(rm.img)d.del.push(rm.img,thumbPath(rm.img));renderEvents();setStatus($('#eStatus'),'Удалено локально — нажмите «Сохранить на сайте».')}
 });
-$('#eSave').addEventListener('click',function(){save('events',$('#eStatus'),'Обновление мероприятий через admin.html')});
+var IMGNOTE='Если не выбрать, будет фото выбранного ЖК. Для «Все ЖК» без фото останется нейтральная плашка.';
+function thumbPath(p){return p.replace(/\.[a-z]+$/i,'-600.jpg')}
+function resizeJpeg(file,maxW,q){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var w=Math.min(maxW,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),c=document.createElement('canvas');
+      c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+      c.toBlob(function(b){URL.revokeObjectURL(url);b?res(b):rej(new Error('не удалось обработать фото'))},'image/jpeg',q);
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);rej(new Error('не удалось открыть фото — выберите JPG или PNG'))};
+    im.src=url;
+  });
+}
+function putFile(path,blob,msg){
+  return fileToB64(blob).then(function(b64){return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path,{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:BRANCH})})});
+}
+function deleteFiles(paths){
+  return paths.reduce(function(p,path){return p.then(function(){
+    return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path+'?ref='+BRANCH).then(function(f){
+      return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path,{method:'DELETE',body:JSON.stringify({message:'Удаление файла через admin.html',sha:f.sha,branch:BRANCH})});
+    }).catch(function(){});
+  })},Promise.resolve());
+}
+$('#eSave').addEventListener('click',function(){
+  var d=D.events,st=$('#eStatus'),btn=$('#eSave');btn.disabled=true;
+  var pend=d.items.filter(function(x){return x._f}),chain=Promise.resolve();
+  pend.forEach(function(x,k){
+    chain=chain.then(function(){
+      setStatus(st,'Загружаю фото '+(k+1)+' из '+pend.length+'…');
+      var base='events-photos/'+Date.now().toString(36)+'-'+x.id,path=base+'.jpg';
+      return Promise.all([resizeJpeg(x._f,1600,.82),resizeJpeg(x._f,600,.8)]).then(function(bl){
+        return putFile(path,bl[0],'Загрузка фото мероприятия через admin.html').then(function(){return putFile(thumbPath(path),bl[1],'Загрузка фото мероприятия через admin.html')});
+      }).then(function(){x.img=path;delete x._f});
+    });
+  });
+  chain.then(function(){
+    setStatus(st,'Сохраняю список…');
+    var clean=d.items.map(function(x){var c=Object.assign({},x);delete c._f;return c});
+    var body={message:'Обновление мероприятий через admin.html',content:b64encodeUtf8(JSON.stringify(clean,null,2)+'\n'),branch:BRANCH};
+    if(d.sha)body.sha=d.sha;
+    return api('/repos/'+OWNER+'/'+REPO+'/contents/'+d.path,{method:'PUT',body:JSON.stringify(body)});
+  }).then(function(res){
+    d.sha=res.content.sha;renderEvents();
+    var dels=d.del.slice();d.del=[];return deleteFiles(dels);
+  }).then(function(){
+    setStatus(st,'Сохранено. Сайт обновится примерно через минуту.','ok');
+  }).catch(function(e){setStatus(st,'Ошибка: '+e.message,'bad')}).then(function(){btn.disabled=false});
+});
 
 /* ---------- документы ---------- */
 var TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
