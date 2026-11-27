@@ -21,11 +21,6 @@
   ZHK.forEach(function(z){z.h=z.ad.reduce(function(s,x){return s+x[1].length},0)});
   var TOTAL=ZHK.reduce(function(s,z){return s+z.h},0),READY=ZHK.reduce(function(s,z){return s+(z.ok?z.h:0)},0);
   function hn(n){var m=n%10,h=n%100;return (m===1&&h!==11?'дом':(m>=2&&m<=4&&(h<10||h>=20))?'дома':'домов')}
-  var EVENTS=[
-    ['02.11','Северный','Встреча жителей с управляющим','severny',0],['09.11','Зенит','День открытых подвалов','zenit',1],
-    ['16.11','Герои поколений','Осенняя ярмарка во дворе','geroi',2],['30.11','Берег Волги','Мастер-класс для детей','bereg',4],
-    ['27.12','Все ЖК','Новогодний праздник во дворах','',8]
-  ];
   function ringIcon(ok){return '<svg viewBox="0 0 100 100" fill="none"><path d="M58.8 88 A39 39 0 1 0 41.2 88" stroke="'+(ok?'var(--ok)':'var(--amber)')+'" stroke-width="'+(ok?22:16)+'"'+(ok?'':' stroke-dasharray="14 9"')+'/></svg>'}
   function facade(f,s,seed){
     var rows=Math.min(f,12),cols=s*2,x0=34,x1=166,y0=16,y1=134,cw=(x1-x0)/cols,rh=(y1-y0)/rows,out='';
@@ -39,6 +34,7 @@
     return '<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+out+'</svg>';
   }
   function pad(n){return String(n).padStart(2,'0')}
+  var ARR_EV='<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg>';
   var ARR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg>';
   var bento=$('#bento');
 var PH={"geroi": "geroi", "novy": "novy", "semeyny": "semeyny", "severny": "severny", "bereg": "bereg", "zenit": "zenit", "granat": "granat", "tarifnaya": "tarifnaya", "gvard35": "gvard35", "atlasova": "atlasova"};
@@ -68,7 +64,24 @@ var PH={"geroi": "geroi", "novy": "novy", "semeyny": "semeyny", "severny": "seve
     window.addEventListener('resize',syncBento);
     syncBento();
   })();
-  $('#mq').innerHTML=(function(){var h=EVENTS.map(function(e,i){var ph=e[3]&&PH[e[3]];return '<a class="ev'+(ph?' ph':'')+'" href="event.html?id='+e[4]+'">'+(ph?'<img alt="" loading="lazy" decoding="async" src="zhk-photos/'+PH[e[3]]+'-600.webp">':'')+'<div class="tp"><span>'+e[1]+'</span>'+(i===0?'<em>ближайшее</em>':'')+'</div><div class="bt"><b>'+e[2]+'</b><div class="d mono-num">'+e[0]+'</div><span class="ev-ar"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></span></div></a>'}).join('');return h+h})();
+  /* лента мероприятий: данные из events.json (редактируются через admin.html) */
+  (function(){
+    var now=new Date(),today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+    var names={all:'Все ЖК'};ZHK.forEach(function(z){names[z.id]=z.n});
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function draw(list){
+      var arr=(Array.isArray(list)?list:[]).slice().sort(function(a,b){return a.date<b.date?-1:1});
+      var up=arr.filter(function(e){return e.date>=today}).slice(0,6);
+      if(!up.length)up=arr.slice(-5);
+      var h=up.map(function(e,i){
+        var ph=e.z&&e.z!=='all'&&PH[e.z],dm=e.date.slice(8,10)+'.'+e.date.slice(5,7);
+        return '<a class="ev'+(ph?' ph':'')+'" href="event.html?id='+e.id+'">'+(ph?'<img alt="" loading="lazy" decoding="async" src="zhk-photos/'+PH[e.z]+'-600.webp">':'')+'<div class="tp"><span>'+esc(names[e.z]||'')+'</span>'+(i===0&&e.date>=today?'<em>ближайшее</em>':'')+'</div><div class="bt"><b>'+esc(e.t)+'</b><div class="d mono-num">'+dm+'</div><span class="ev-ar">'+ARR_EV+'</span></div></a>';
+      }).join('');
+      $('#mq').innerHTML=h+h;
+      if(window.ScrollTrigger)ScrollTrigger.refresh();
+    }
+    fetch('events.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(draw);
+  })();
 
   /* ---------- новости (подгружаются из news.json, редактируются через admin.html) ---------- */
   (function(){

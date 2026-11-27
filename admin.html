@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Админка — Новости · Современный город</title>
+<title>Админка · Современный город</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -39,13 +39,15 @@ button{appearance:none;border:none;border-radius:8px;padding:10px 18px;font:inhe
 .status.bad{color:var(--bad)}
 .hint{font-size:12px;color:var(--mut);line-height:1.5}
 .hint a{color:var(--ink)}
+.tabs{display:flex;gap:8px;margin:0 0 20px}.tabs button{background:transparent;border:1px solid var(--line);color:var(--mut)}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{width:100%;background:#121516;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;margin-bottom:14px}
 .top-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Новости — админка</h1>
-  <p class="sub">Лёгкая панель для редактирования ленты новостей на сайте (news.json в репозитории). Изменения сразу попадают на сайт после сохранения.</p>
+  <h1>Админка сайта</h1>
+  <p class="sub">Новости и мероприятия. После сохранения изменения появляются на сайте примерно через минуту.</p>
 
   <div class="card" id="authCard">
     <h2>Доступ</h2>
@@ -59,35 +61,74 @@ button{appearance:none;border:none;border-radius:8px;padding:10px 18px;font:inhe
     <div class="status" id="authStatus"></div>
   </div>
 
-  <div class="card" id="editCard" style="display:none">
-    <h2 id="formTitle">Новая новость</h2>
-    <label for="fDate">Дата</label>
-    <input id="fDate" type="date">
-    <label for="fTitle">Заголовок</label>
-    <input id="fTitle" type="text" placeholder="Например: Изменился график вывоза мусора">
-    <label for="fText">Текст</label>
-    <textarea id="fText" placeholder="Краткое описание новости"></textarea>
-    <div class="row">
-      <div><button class="btn-pri" id="addBtn">Добавить новость</button></div>
-      <div><button class="btn-sec" id="cancelEdit" style="display:none">Отмена</button></div>
+  <div class="tabs" id="tabs" style="display:none">
+    <button class="on" data-tab="news">Новости</button>
+    <button data-tab="events">Мероприятия</button>
+  </div>
+
+  <div id="paneNews" style="display:none">
+    <div class="card">
+      <h2 id="nFormTitle">Новая новость</h2>
+      <label for="nDate">Дата</label>
+      <input id="nDate" type="date">
+      <label for="nTitle">Заголовок</label>
+      <input id="nTitle" type="text" placeholder="Например: Изменился график вывоза мусора">
+      <label for="nText">Текст</label>
+      <textarea id="nText" placeholder="Краткое описание новости"></textarea>
+      <div class="row">
+        <div><button class="btn-pri" id="nAdd">Добавить новость</button></div>
+        <div><button class="btn-sec" id="nCancel" style="display:none">Отмена</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="top-actions"><h2 style="margin:0">Текущие новости</h2><button class="btn-pri" id="nSave">Сохранить на сайте</button></div>
+      <div id="nList"></div>
+      <div class="status" id="nStatus"></div>
     </div>
   </div>
 
-  <div class="card" id="listCard" style="display:none">
-    <div class="top-actions">
-      <h2 style="margin:0">Текущие новости</h2>
-      <button class="btn-pri" id="saveAll">Сохранить на сайте</button>
+  <div id="paneEvents" style="display:none">
+    <div class="card">
+      <h2 id="eFormTitle">Новое мероприятие</h2>
+      <div class="row">
+        <div><label for="eDate">Дата</label><input id="eDate" type="date"></div>
+        <div><label for="eTime">Начало</label><input id="eTime" type="time"></div>
+        <div><label for="eEnd">Конец</label><input id="eEnd" type="time"></div>
+      </div>
+      <label for="eZ">Жилой комплекс</label>
+      <select id="eZ"></select>
+      <label for="eTitle">Название</label>
+      <input id="eTitle" type="text" placeholder="Например: Осенняя ярмарка во дворе">
+      <label for="ePlace">Место</label>
+      <input id="ePlace" type="text" placeholder="Например: Центральный двор">
+      <label for="eLead">Короткое описание (необязательно)</label>
+      <textarea id="eLead" style="min-height:60px"></textarea>
+      <label for="eBody">Подробный текст (необязательно; абзацы разделяйте пустой строкой)</label>
+      <textarea id="eBody"></textarea>
+      <label for="eListTitle">Заголовок списка (необязательно, например «Что взять с собой»)</label>
+      <input id="eListTitle" type="text">
+      <label for="eList">Пункты списка (по одному в строке, необязательно)</label>
+      <textarea id="eList" style="min-height:70px"></textarea>
+      <div class="row">
+        <div><button class="btn-pri" id="eAdd">Добавить мероприятие</button></div>
+        <div><button class="btn-sec" id="eCancel" style="display:none">Отмена</button></div>
+      </div>
     </div>
-    <div id="list"></div>
-    <div class="status" id="saveStatus"></div>
+    <div class="card">
+      <div class="top-actions"><h2 style="margin:0">Мероприятия</h2><button class="btn-pri" id="eSave">Сохранить на сайте</button></div>
+      <div id="eListBox"></div>
+      <div class="status" id="eStatus"></div>
+    </div>
   </div>
 </div>
 
 <script>
-var OWNER='ulluniversetap-oss', REPO='sovremenniy-gorod', PATH='news.json', BRANCH='master';
+var OWNER='ulluniversetap-oss', REPO='sovremenniy-gorod', BRANCH='master';
+var ZHK=[['all','Все ЖК (мероприятие во всех дворах)'],['geroi','Герои поколений'],['novy','Новый'],['semeyny','Семейный'],['severny','Северный'],['bereg','Берег Волги'],['zenit','Зенит'],['granat','Гранат'],['tarifnaya','Тарифная'],['gvard35','На 35‑й Гвардейской'],['atlasova','Атласова']];
+var ZN={};ZHK.forEach(function(z){ZN[z[0]]=z[1]});
 var $=function(s){return document.querySelector(s)};
 var token=localStorage.getItem('sg_admin_token')||'';
-var items=[], sha=null, editIndex=-1;
+var D={news:{path:'news.json',items:[],sha:null,edit:-1},events:{path:'events.json',items:[],sha:null,edit:-1}};
 
 function api(path,opts){
   opts=opts||{};
@@ -97,104 +138,124 @@ function api(path,opts){
     return r.json();
   });
 }
-function b64encodeUtf8(str){
-  var bytes=new TextEncoder().encode(str),bin='';
-  bytes.forEach(function(b){bin+=String.fromCharCode(b)});
-  return btoa(bin);
-}
-function b64decodeUtf8(b64){
-  var bin=atob(b64.replace(/\n/g,'')),bytes=new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
-
+function b64encodeUtf8(str){var bytes=new TextEncoder().encode(str),bin='';bytes.forEach(function(b){bin+=String.fromCharCode(b)});return btoa(bin)}
+function b64decodeUtf8(b64){var bin=atob(b64.replace(/\n/g,'')),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
 function setStatus(el,msg,cls){el.textContent=msg;el.className='status'+(cls?' '+cls:'')}
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 
+function loadOne(k){
+  var d=D[k];
+  return api('/repos/'+OWNER+'/'+REPO+'/contents/'+d.path+'?ref='+BRANCH).then(function(res){
+    d.sha=res.sha;
+    try{d.items=JSON.parse(b64decodeUtf8(res.content))}catch(e){d.items=[]}
+  }).catch(function(e){
+    if(/Not Found/i.test(e.message)){d.sha=null;d.items=[]}else throw e;
+  });
+}
 function load(){
   setStatus($('#authStatus'),'Загружаю…');
-  api('/repos/'+OWNER+'/'+REPO+'/contents/'+PATH+'?ref='+BRANCH).then(function(res){
-    sha=res.sha;
-    try{items=JSON.parse(b64decodeUtf8(res.content))}catch(e){items=[]}
+  Promise.all([loadOne('news'),loadOne('events')]).then(function(){
     setStatus($('#authStatus'),'Готово, вы авторизованы.','ok');
-    $('#editCard').style.display='block';
-    $('#listCard').style.display='block';
-    renderList();
+    $('#tabs').style.display='flex';showTab(currentTab);renderNews();renderEvents();
   }).catch(function(e){
     setStatus($('#authStatus'),'Ошибка: '+e.message+'. Проверьте токен и права.','bad');
   });
 }
+var currentTab='news';
+function showTab(t){
+  currentTab=t;
+  $('#paneNews').style.display=t==='news'?'block':'none';
+  $('#paneEvents').style.display=t==='events'?'block':'none';
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
+}
+$('#tabs').addEventListener('click',function(e){var t=e.target.dataset&&e.target.dataset.tab;if(t)showTab(t)});
 
-function renderList(){
-  var box=$('#list');
+function save(k,statusEl,msg){
+  var d=D[k];
+  setStatus(statusEl,'Сохраняю…');
+  var body={message:msg,content:b64encodeUtf8(JSON.stringify(d.items,null,2)+'\n'),branch:BRANCH};
+  if(d.sha)body.sha=d.sha;
+  api('/repos/'+OWNER+'/'+REPO+'/contents/'+d.path,{method:'PUT',body:JSON.stringify(body)}).then(function(res){
+    d.sha=res.content.sha;
+    setStatus(statusEl,'Сохранено. Сайт обновится примерно через минуту.','ok');
+  }).catch(function(e){setStatus(statusEl,'Ошибка сохранения: '+e.message,'bad')});
+}
+
+/* ---------- новости ---------- */
+function renderNews(){
+  var items=D.news.items,box=$('#nList');
   if(!items.length){box.innerHTML='<p class="hint">Новостей нет — добавьте первую выше.</p>';return}
-  var sorted=items.map(function(n,i){return [n,i]}).sort(function(a,b){return (b[0].date||'')<(a[0].date||'')?-1:1});
-  box.innerHTML=sorted.map(function(pair){
-    var n=pair[0],i=pair[1];
-    return '<div class="item"><div class="meta"><div class="d">'+(n.date||'')+'</div><b>'+esc(n.title)+'</b><p>'+esc(n.text)+'</p></div>'+
-      '<div class="act"><button class="btn-sec" data-edit="'+i+'">Править</button><button class="btn-bad" data-del="'+i+'">Удалить</button></div></div>';
+  box.innerHTML=items.map(function(n,i){return [n,i]}).sort(function(a,b){return (b[0].date||'')<(a[0].date||'')?-1:1}).map(function(p){
+    var n=p[0],i=p[1];
+    return '<div class="item"><div class="meta"><div class="d">'+esc(n.date)+'</div><b>'+esc(n.title)+'</b><p>'+esc(n.text)+'</p></div><div class="act"><button class="btn-sec" data-edit="'+i+'">Править</button><button class="btn-bad" data-del="'+i+'">Удалить</button></div></div>';
   }).join('');
 }
-function esc(s){return (s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function nReset(){D.news.edit=-1;$('#nFormTitle').textContent='Новая новость';$('#nDate').value='';$('#nTitle').value='';$('#nText').value='';$('#nAdd').textContent='Добавить новость';$('#nCancel').style.display='none'}
+$('#nAdd').addEventListener('click',function(){
+  var dt=$('#nDate').value,t=$('#nTitle').value.trim(),x=$('#nText').value.trim();
+  if(!dt||!t){setStatus($('#nStatus'),'Заполните дату и заголовок.','bad');return}
+  var d=D.news,old=d.edit>=0?d.items[d.edit]:{},entry=Object.assign({},old,{date:dt,title:t,text:x});
+  if(d.edit>=0)d.items[d.edit]=entry;else d.items.push(entry);
+  nReset();renderNews();setStatus($('#nStatus'),'Добавлено локально — нажмите «Сохранить на сайте».');
+});
+$('#nCancel').addEventListener('click',nReset);
+$('#nList').addEventListener('click',function(e){
+  var ei=e.target.getAttribute('data-edit'),di=e.target.getAttribute('data-del'),d=D.news;
+  if(ei!=null){var n=d.items[+ei];d.edit=+ei;$('#nFormTitle').textContent='Редактирование новости';$('#nDate').value=n.date||'';$('#nTitle').value=n.title||'';$('#nText').value=n.text||'';$('#nAdd').textContent='Сохранить правку';$('#nCancel').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'})}
+  if(di!=null&&confirm('Удалить новость?')){d.items.splice(+di,1);renderNews();setStatus($('#nStatus'),'Удалено локально — нажмите «Сохранить на сайте».')}
+});
+$('#nSave').addEventListener('click',function(){save('news',$('#nStatus'),'Обновление новостей через admin.html')});
 
-function resetForm(){
-  editIndex=-1;
-  $('#formTitle').textContent='Новая новость';
-  $('#fDate').value='';$('#fTitle').value='';$('#fText').value='';
-  $('#addBtn').textContent='Добавить новость';
-  $('#cancelEdit').style.display='none';
+/* ---------- мероприятия ---------- */
+$('#eZ').innerHTML=ZHK.map(function(z){return '<option value="'+z[0]+'">'+z[1]+'</option>'}).join('');
+function renderEvents(){
+  var items=D.events.items,box=$('#eListBox');
+  if(!items.length){box.innerHTML='<p class="hint">Мероприятий нет — добавьте первое выше.</p>';return}
+  box.innerHTML=items.map(function(n,i){return [n,i]}).sort(function(a,b){return (b[0].date||'')<(a[0].date||'')?-1:1}).map(function(p){
+    var n=p[0],i=p[1];
+    return '<div class="item"><div class="meta"><div class="d">'+esc(n.date)+' · '+esc(n.time)+'–'+esc(n.end)+'</div><b>'+esc(n.t)+'</b><p>'+esc(ZN[n.z]||n.z)+' · '+esc(n.place)+'</p></div><div class="act"><button class="btn-sec" data-edit="'+i+'">Править</button><button class="btn-bad" data-del="'+i+'">Удалить</button></div></div>';
+  }).join('');
 }
+function eReset(){
+  D.events.edit=-1;$('#eFormTitle').textContent='Новое мероприятие';
+  ['#eDate','#eTime','#eEnd','#eTitle','#ePlace','#eLead','#eBody','#eListTitle','#eList'].forEach(function(s){$(s).value=''});
+  $('#eZ').value='all';$('#eAdd').textContent='Добавить мероприятие';$('#eCancel').style.display='none';
+}
+$('#eAdd').addEventListener('click',function(){
+  var f={date:$('#eDate').value,time:$('#eTime').value,end:$('#eEnd').value,t:$('#eTitle').value.trim(),place:$('#ePlace').value.trim()};
+  if(!f.date||!f.t||!f.time||!f.end||!f.place){setStatus($('#eStatus'),'Заполните дату, время начала и конца, название и место.','bad');return}
+  var d=D.events,old=d.edit>=0?d.items[d.edit]:null;
+  var id=old?old.id:d.items.reduce(function(m,e){return Math.max(m,+e.id+1||0)},0);
+  var e={id:id,date:f.date,z:$('#eZ').value,t:f.t,time:f.time,end:f.end,place:f.place};
+  var lead=$('#eLead').value.trim(),body=$('#eBody').value.split(/\n\s*\n/).map(function(x){return x.trim()}).filter(Boolean),lst=$('#eList').value.split('\n').map(function(x){return x.trim()}).filter(Boolean),lt=$('#eListTitle').value.trim();
+  if(lead)e.lead=lead;if(body.length)e.body=body;if(lst.length){e.list=lst;if(lt)e.listTitle=lt}
+  if(old)d.items[d.edit]=e;else d.items.push(e);
+  eReset();renderEvents();setStatus($('#eStatus'),'Добавлено локально — нажмите «Сохранить на сайте».');
+});
+$('#eCancel').addEventListener('click',eReset);
+$('#eListBox').addEventListener('click',function(ev){
+  var ei=ev.target.getAttribute('data-edit'),di=ev.target.getAttribute('data-del'),d=D.events;
+  if(ei!=null){
+    var n=d.items[+ei];d.edit=+ei;$('#eFormTitle').textContent='Редактирование мероприятия';
+    $('#eDate').value=n.date||'';$('#eTime').value=n.time||'';$('#eEnd').value=n.end||'';$('#eZ').value=n.z||'all';$('#eTitle').value=n.t||'';$('#ePlace').value=n.place||'';
+    $('#eLead').value=n.lead||'';$('#eBody').value=(n.body||[]).join('\n\n');$('#eListTitle').value=n.listTitle||'';$('#eList').value=(n.list||[]).join('\n');
+    $('#eAdd').textContent='Сохранить правку';$('#eCancel').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'});
+  }
+  if(di!=null&&confirm('Удалить мероприятие?')){d.items.splice(+di,1);renderEvents();setStatus($('#eStatus'),'Удалено локально — нажмите «Сохранить на сайте».')}
+});
+$('#eSave').addEventListener('click',function(){save('events',$('#eStatus'),'Обновление мероприятий через admin.html')});
 
+/* ---------- вход ---------- */
 $('#saveTok').addEventListener('click',function(){
   token=$('#tok').value.trim();
   if(!token){setStatus($('#authStatus'),'Вставьте токен.','bad');return}
-  localStorage.setItem('sg_admin_token',token);
-  load();
+  localStorage.setItem('sg_admin_token',token);load();
 });
 $('#clearTok').addEventListener('click',function(){
-  localStorage.removeItem('sg_admin_token');token='';items=[];sha=null;
-  $('#editCard').style.display='none';$('#listCard').style.display='none';
+  localStorage.removeItem('sg_admin_token');token='';
+  $('#tabs').style.display='none';$('#paneNews').style.display='none';$('#paneEvents').style.display='none';
   $('#tok').value='';setStatus($('#authStatus'),'Токен удалён из браузера.');
 });
-
-$('#addBtn').addEventListener('click',function(){
-  var d=$('#fDate').value,t=$('#fTitle').value.trim(),x=$('#fText').value.trim();
-  if(!d||!t){setStatus($('#saveStatus'),'Заполните дату и заголовок.','bad');return}
-  var entry={date:d,title:t,text:x};
-  if(editIndex>=0){items[editIndex]=entry}else{items.push(entry)}
-  resetForm();renderList();
-  setStatus($('#saveStatus'),'Добавлено локально — не забудьте нажать «Сохранить на сайте».');
-});
-$('#cancelEdit').addEventListener('click',resetForm);
-
-$('#list').addEventListener('click',function(e){
-  var ei=e.target.getAttribute('data-edit'),di=e.target.getAttribute('data-del');
-  if(ei!=null){
-    var n=items[+ei];editIndex=+ei;
-    $('#formTitle').textContent='Редактирование новости';
-    $('#fDate').value=n.date||'';$('#fTitle').value=n.title||'';$('#fText').value=n.text||'';
-    $('#addBtn').textContent='Сохранить правку';
-    $('#cancelEdit').style.display='inline-block';
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  if(di!=null){
-    if(confirm('Удалить новость?')){items.splice(+di,1);renderList();setStatus($('#saveStatus'),'Удалено локально — нажмите «Сохранить на сайте».')}
-  }
-});
-
-$('#saveAll').addEventListener('click',function(){
-  setStatus($('#saveStatus'),'Сохраняю…');
-  var content=b64encodeUtf8(JSON.stringify(items,null,2));
-  api('/repos/'+OWNER+'/'+REPO+'/contents/'+PATH,{
-    method:'PUT',
-    body:JSON.stringify({message:'Обновление новостей через admin.html',content:content,sha:sha,branch:BRANCH})
-  }).then(function(res){
-    sha=res.content.sha;
-    setStatus($('#saveStatus'),'Сохранено. Сайт обновится за 1-2 минуты (GitHub Pages).','ok');
-  }).catch(function(e){
-    setStatus($('#saveStatus'),'Ошибка сохранения: '+e.message,'bad');
-  });
-});
-
 if(token){$('#tok').value=token;load()}
 </script>
 </body>

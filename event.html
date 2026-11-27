@@ -99,33 +99,16 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var ARW='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 10 10 2M4 2h6v6"/></svg>';
 
-  /* пример данных; в проде — коллекция Events в Payload: /events/[slug] */
-  var EV=[
-    {id:1,date:'2026-11-09',z:'zenit',t:'День открытых подвалов',time:'11:00',end:'13:00',place:'Сбор у 1 подъезда',
-     lead:'Покажем, как устроено то, что обычно скрыто от глаз: подвал, инженерные системы и узел ввода.',
-     body:['Управляющий и главный инженер проведут жителей по подвальным помещениям дома, расскажут, как работают системы водоснабжения, отопления и электроснабжения, и ответят на вопросы.','Экскурсия занимает около двух часов. Группы небольшие, поэтому можно задать вопрос и посмотреть всё вблизи.'],
-     list:['Удобная закрытая обувь','Фонарик необязателен — освещение есть','Вопросы по вашему дому лучше записать заранее'],listTitle:'Что взять с собой'},
-    {id:0,date:'2026-11-02',z:'severny',t:'Встреча жителей с управляющим',time:'18:30',end:'19:30',place:'Холл 1 подъезда'},
-    {id:2,date:'2026-11-16',z:'geroi',t:'Осенняя ярмарка во дворе',time:'12:00',end:'15:00',place:'Центральный двор'},
-    {id:3,date:'2026-11-21',z:'novy',t:'Встреча жителей с управляющим',time:'18:00',end:'19:00',place:'Холл 3 подъезда'},
-    {id:4,date:'2026-11-30',z:'bereg',t:'Мастер-класс для детей',time:'16:00',end:'17:30',place:'Помещение консьержа'},
-    {id:5,date:'2026-12-06',z:'semeyny',t:'Лепка из глины для всей семьи',time:'15:00',end:'17:00',place:'Общий зал'},
-    {id:6,date:'2026-12-13',z:'granat',t:'День открытых дверей диспетчерской',time:'10:00',end:'12:00',place:'Диспетчерская'},
-    {id:7,date:'2026-12-20',z:'atlasova',t:'Ёлка во дворе и чай с пирогами',time:'14:00',end:'16:00',place:'Двор дома'},
-    {id:8,date:'2026-12-27',z:'all',t:'Новогодний праздник во дворах',time:'12:00',end:'15:00',place:'Дворы всех ЖК'},
-    {id:9,date:'2026-10-25',z:'semeyny',t:'Праздник двора «Осень»',time:'13:00',end:'15:00',place:'Двор дома'},
-    {id:10,date:'2026-10-18',z:'atlasova',t:'Встреча жителей с управляющим',time:'18:30',end:'19:30',place:'Холл 2 подъезда'},
-    {id:11,date:'2026-10-11',z:'zenit',t:'Субботник во дворе',time:'10:00',end:'12:00',place:'Двор дома'},
-    {id:12,date:'2026-09-27',z:'all',t:'День города во дворах',time:'12:00',end:'15:00',place:'Дворы всех ЖК'},
-    {id:13,date:'2026-09-13',z:'gvard35',t:'Детский праздник знаний',time:'14:00',end:'16:00',place:'Двор дома'},
-    {id:14,date:'2026-09-06',z:'tarifnaya',t:'Знакомство с новым управляющим',time:'18:00',end:'19:00',place:'Холл 1 подъезда'}
-  ];
-  var q=new URLSearchParams(location.search),cur=EV[0];
+  /* мероприятия подгружаются из events.json (редактируются через admin.html) */
+  var EV=[],_n=new Date(),TODAY=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0');
+  function init(){
+  if(!EV.length){location.replace('events.html');return}
+  var q=new URLSearchParams(location.search),cur=EV.slice().sort(function(a,b){return a.date<b.date?-1:1}).filter(function(e){return e.date>=TODAY})[0]||EV[0];
   EV.forEach(function(e){if(String(e.id)===q.get('id'))cur=e});
   var d=P(cur.date);
 
   document.title=cur.t+' — Современный город';
-  $('#eimg').src='zhk-photos/'+cur.z+'.webp';
+  $('#eimg').src='zhk-photos/'+(cur.z==='all'?'novy':cur.z)+'.webp';
   $('#etag').textContent=NAME[cur.z];
   $('#ed').textContent=String(d.getDate()).padStart(2,'0');
   $('#em').textContent=MONG[d.getMonth()]+', '+DOWF[d.getDay()];
@@ -139,9 +122,9 @@
   $('#eb').innerHTML=b;
 
   /* другие мероприятия */
-  $('#more').innerHTML=EV.filter(function(e){return e.id!==cur.id&&e.date>='2026-11-02'}).slice(0,3).map(function(e){
+  $('#more').innerHTML=EV.filter(function(e){return e.id!==cur.id&&e.date>=TODAY}).slice(0,3).map(function(e){
     var dd=P(e.date);
-    return '<a class="card" href="event.html?id='+e.id+'"><img src="zhk-photos/'+e.z+'-600.webp" alt="" loading="lazy" decoding="async"><div class="tp"><span>'+esc(NAME[e.z])+'</span></div><div class="bt"><div class="d mono">'+String(dd.getDate()).padStart(2,'0')+'<small>'+DOW[dd.getDay()]+'</small></div><h3>'+esc(e.t)+'</h3><span class="tm">'+e.time+' · '+esc(e.place)+'</span></div><span class="ar">'+ARW+'</span></a>';
+    return '<a class="card" href="event.html?id='+e.id+'"><img src="zhk-photos/'+(e.z==='all'?'novy':e.z)+'-600.webp" alt="" loading="lazy" decoding="async"><div class="tp"><span>'+esc(NAME[e.z])+'</span></div><div class="bt"><div class="d mono">'+String(dd.getDate()).padStart(2,'0')+'<small>'+DOW[dd.getDay()]+'</small></div><h3>'+esc(e.t)+'</h3><span class="tm">'+e.time+' · '+esc(e.place)+'</span></div><span class="ar">'+ARW+'</span></a>';
   }).join('');
 
   /* календарь (.ics) */
@@ -158,6 +141,9 @@
     if(navigator.share){navigator.share({title:cur.t,url:u}).catch(function(){});return}
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){sh.textContent='Ссылка скопирована';setTimeout(function(){sh.textContent='Поделиться'},2000)}).catch(function(){});
   });
+
+  }
+  fetch('events.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(function(d){EV=Array.isArray(d)?d:[];init()});
 
   /* меню, линейка, шапка */
   var menu=$('#menu'),mb=$('#mbtn'),scrim=$('#menuScrim');
