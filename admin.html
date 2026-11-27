@@ -67,6 +67,7 @@ select{width:100%;background:#121516;border:1px solid var(--line);border-radius:
   <div class="tabs" id="tabs" style="display:none">
     <button class="on" data-tab="news">Новости</button>
     <button data-tab="events">Мероприятия</button>
+    <button data-tab="docs">Документы</button>
   </div>
 
   <div id="paneNews" style="display:none">
@@ -123,6 +124,30 @@ select{width:100%;background:#121516;border:1px solid var(--line);border-radius:
       <div class="status" id="eStatus"></div>
     </div>
   </div>
+  <div id="paneDocs" style="display:none">
+    <div class="card">
+      <h2 id="dFormTitle">Новый документ</h2>
+      <label for="dGroup">Раздел</label>
+      <input id="dGroup" type="text" list="dGroups" placeholder="Выберите из списка или впишите новый раздел">
+      <datalist id="dGroups"></datalist>
+      <label for="dTitle">Название документа</label>
+      <input id="dTitle" type="text" placeholder="Например: Годовой отчёт управляющей организации">
+      <label for="dMeta">Пояснение справа (необязательно: год, «по каждому ЖК»…)</label>
+      <input id="dMeta" type="text" placeholder="2026">
+      <label for="dFile">Файл (PDF, Word, Excel, картинка — до 30 МБ)</label>
+      <input id="dFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.zip,.rar,.txt">
+      <p class="hint" id="dFileNote"></p>
+      <div class="row">
+        <div><button class="btn-pri" id="dAdd">Добавить документ</button></div>
+        <div><button class="btn-sec" id="dCancel" style="display:none">Отмена</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="top-actions"><h2 style="margin:0">Документы на сайте</h2><button class="btn-pri" id="dSave">Сохранить на сайте</button></div>
+      <div id="dListBox"></div>
+      <div class="status" id="dStatus"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -131,7 +156,7 @@ var ZHK=[['all','Все ЖК'],['geroi','Герои поколений'],['novy'
 var ZN={};ZHK.forEach(function(z){ZN[z[0]]=z[1]});
 var $=function(s){return document.querySelector(s)};
 var token=localStorage.getItem('sg_admin_token')||'';
-var D={news:{path:'news.json',items:[],sha:null,edit:-1},events:{path:'events.json',items:[],sha:null,edit:-1}};
+var D={news:{path:'news.json',items:[],sha:null,edit:-1},events:{path:'events.json',items:[],sha:null,edit:-1},docs:{path:'docs.json',items:[],sha:null,edit:-1,del:[]}};
 
 function api(path,opts){
   opts=opts||{};
@@ -157,9 +182,9 @@ function loadOne(k){
 }
 function load(){
   setStatus($('#authStatus'),'Загружаю…');
-  Promise.all([loadOne('news'),loadOne('events')]).then(function(){
+  Promise.all([loadOne('news'),loadOne('events'),loadOne('docs')]).then(function(){
     setStatus($('#authStatus'),'Готово, вы авторизованы.','ok');
-    $('#tabs').style.display='flex';showTab(currentTab);renderNews();renderEvents();
+    $('#tabs').style.display='flex';showTab(currentTab);renderNews();renderEvents();renderDocs();
   }).catch(function(e){
     setStatus($('#authStatus'),'Ошибка: '+e.message+'. Проверьте токен и права.','bad');
   });
@@ -169,6 +194,7 @@ function showTab(t){
   currentTab=t;
   $('#paneNews').style.display=t==='news'?'block':'none';
   $('#paneEvents').style.display=t==='events'?'block':'none';
+  $('#paneDocs').style.display=t==='docs'?'block':'none';
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
 }
 $('#tabs').addEventListener('click',function(e){var t=e.target.dataset&&e.target.dataset.tab;if(t)showTab(t)});
@@ -248,6 +274,95 @@ $('#eListBox').addEventListener('click',function(ev){
 });
 $('#eSave').addEventListener('click',function(){save('events',$('#eStatus'),'Обновление мероприятий через admin.html')});
 
+/* ---------- документы ---------- */
+var TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+function slug(n){return n.toLowerCase().split('').map(function(c){return TR[c]!==undefined?TR[c]:c}).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'file'}
+function fileName(f){return f.split('/').pop()}
+function extOf(n){var m=/\.([A-Za-z0-9]+)$/.exec(n);return m?m[1].toUpperCase():''}
+function renderDocs(){
+  var items=D.docs.items,box=$('#dListBox');
+  var gs=[];items.forEach(function(d){if(d.group&&gs.indexOf(d.group)<0)gs.push(d.group)});
+  $('#dGroups').innerHTML=gs.map(function(g){return '<option value="'+esc(g)+'">'}).join('');
+  if(!items.length){box.innerHTML='<p class="hint">Документов нет — добавьте первый выше.</p>';return}
+  box.innerHTML=items.map(function(d,i){
+    var st=d._f?'файл выбран, загрузится при сохранении':(d.file?'файл: '+esc(fileName(d.file)):'файла пока нет');
+    return '<div class="item"><div class="meta"><div class="d">'+esc(d.group)+'</div><b>'+esc(d.title)+'</b><p>'+esc(d.meta||'')+(d.meta?' · ':'')+st+'</p></div><div class="act"><button class="btn-sec" data-up="'+i+'" title="Выше">↑</button><button class="btn-sec" data-down="'+i+'" title="Ниже">↓</button><button class="btn-sec" data-edit="'+i+'">Править</button><button class="btn-bad" data-del="'+i+'">Удалить</button></div></div>';
+  }).join('');
+}
+function dReset(){
+  D.docs.edit=-1;$('#dFormTitle').textContent='Новый документ';
+  ['#dGroup','#dTitle','#dMeta'].forEach(function(s){$(s).value=''});$('#dFile').value='';$('#dFileNote').textContent='';
+  $('#dAdd').textContent='Добавить документ';$('#dCancel').style.display='none';
+}
+$('#dFile').addEventListener('change',function(){
+  var f=this.files[0];
+  if(f&&f.size>30*1024*1024){setStatus($('#dStatus'),'Файл больше 30 МБ — выберите файл поменьше.','bad');this.value=''}
+});
+$('#dAdd').addEventListener('click',function(){
+  var g=$('#dGroup').value.trim(),t=$('#dTitle').value.trim(),m=$('#dMeta').value.trim(),f=$('#dFile').files[0],d=D.docs,old=d.edit>=0?d.items[d.edit]:null;
+  if(!g||!t){setStatus($('#dStatus'),'Заполните раздел и название.','bad');return}
+  var e=old?Object.assign({},old):{file:'',ext:''};
+  e.group=g;e.title=t;e.meta=m;
+  if(f){
+    if(old&&old.file)d.del.push(old.file);
+    e._f=f;e.ext=extOf(f.name)||e.ext;
+  }
+  if(old)d.items[d.edit]=e;else d.items.push(e);
+  dReset();renderDocs();setStatus($('#dStatus'),'Добавлено локально — нажмите «Сохранить на сайте».');
+});
+$('#dCancel').addEventListener('click',dReset);
+$('#dListBox').addEventListener('click',function(ev){
+  var a=ev.target,d=D.docs,up=a.getAttribute('data-up'),dn=a.getAttribute('data-down'),ei=a.getAttribute('data-edit'),di=a.getAttribute('data-del');
+  function swap(i,j){if(j<0||j>=d.items.length)return;var t=d.items[i];d.items[i]=d.items[j];d.items[j]=t;renderDocs();setStatus($('#dStatus'),'Порядок изменён — нажмите «Сохранить на сайте».')}
+  if(up!=null)swap(+up,+up-1);
+  if(dn!=null)swap(+dn,+dn+1);
+  if(ei!=null){
+    var n=d.items[+ei];d.edit=+ei;$('#dFormTitle').textContent='Редактирование документа';
+    $('#dGroup').value=n.group||'';$('#dTitle').value=n.title||'';$('#dMeta').value=n.meta||'';$('#dFile').value='';
+    $('#dFileNote').textContent=n.file?'Сейчас: '+fileName(n.file)+'. Выберите новый файл, только если нужно заменить.':'Файл ещё не загружен.';
+    $('#dAdd').textContent='Сохранить правку';$('#dCancel').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'});
+  }
+  if(di!=null&&confirm('Удалить документ? Файл тоже будет удалён с сайта.')){
+    var x=d.items.splice(+di,1)[0];if(x.file)d.del.push(x.file);renderDocs();setStatus($('#dStatus'),'Удалено локально — нажмите «Сохранить на сайте».');
+  }
+});
+function fileToB64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=function(){rej(new Error('не удалось прочитать файл'))};r.readAsDataURL(f)})}
+$('#dSave').addEventListener('click',function(){
+  var d=D.docs,st=$('#dStatus'),btn=$('#dSave');btn.disabled=true;
+  var pend=d.items.filter(function(x){return x._f}),chain=Promise.resolve();
+  pend.forEach(function(x,k){
+    chain=chain.then(function(){
+      setStatus(st,'Загружаю файл '+(k+1)+' из '+pend.length+': '+x._f.name+'…');
+      var ext=(/\.([A-Za-z0-9]+)$/.exec(x._f.name)||[,'bin'])[1].toLowerCase();
+      var path='docs/'+Date.now().toString(36)+'-'+slug(x._f.name.replace(/\.[^.]+$/,''))+'.'+ext;
+      return fileToB64(x._f).then(function(b64){
+        return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Загрузка документа через admin.html',content:b64,branch:BRANCH})});
+      }).then(function(){x.file=path;delete x._f});
+    });
+  });
+  chain.then(function(){
+    setStatus(st,'Сохраняю список…');
+    var clean=d.items.map(function(x){var c=Object.assign({},x);delete c._f;return c});
+    var body={message:'Обновление документов через admin.html',content:b64encodeUtf8(JSON.stringify(clean,null,2)+'\n'),branch:BRANCH};
+    if(d.sha)body.sha=d.sha;
+    return api('/repos/'+OWNER+'/'+REPO+'/contents/'+d.path,{method:'PUT',body:JSON.stringify(body)});
+  }).then(function(res){
+    d.sha=res.content.sha;renderDocs();
+    var dels=d.del.slice();d.del=[];
+    return dels.reduce(function(p,path){
+      return p.then(function(){
+        return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path+'?ref='+BRANCH).then(function(f){
+          return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path,{method:'DELETE',body:JSON.stringify({message:'Удаление документа через admin.html',sha:f.sha,branch:BRANCH})});
+        }).catch(function(){});
+      });
+    },Promise.resolve());
+  }).then(function(){
+    setStatus(st,'Сохранено. Сайт обновится примерно через минуту.','ok');
+  }).catch(function(e){
+    setStatus(st,'Ошибка: '+e.message,'bad');
+  }).then(function(){btn.disabled=false});
+});
+
 /* ---------- вход ---------- */
 $('#saveTok').addEventListener('click',function(){
   token=$('#tok').value.trim();
@@ -256,7 +371,7 @@ $('#saveTok').addEventListener('click',function(){
 });
 $('#clearTok').addEventListener('click',function(){
   localStorage.removeItem('sg_admin_token');token='';
-  $('#tabs').style.display='none';$('#paneNews').style.display='none';$('#paneEvents').style.display='none';
+  $('#tabs').style.display='none';$('#paneNews').style.display='none';$('#paneEvents').style.display='none';$('#paneDocs').style.display='none';
   $('#tok').value='';setStatus($('#authStatus'),'Токен удалён из браузера.');
 });
 if(token){$('#tok').value=token;load()}

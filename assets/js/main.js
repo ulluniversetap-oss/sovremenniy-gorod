@@ -83,6 +83,25 @@ var PH={"geroi": "geroi", "novy": "novy", "semeyny": "semeyny", "severny": "seve
     fetch('events.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(draw);
   })();
 
+  /* ---------- документы: список из docs.json (редактируется через admin.html) ---------- */
+  (function(){
+    var box=document.querySelector('.dlist');if(!box)return;
+    var DL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>';
+    function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    fetch('docs.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(list){
+      if(!Array.isArray(list))return;
+      var groups=[],by={};
+      list.forEach(function(d){if(!by[d.group]){by[d.group]=[];groups.push(d.group)}by[d.group].push(d)});
+      box.innerHTML=groups.map(function(g){
+        return '<div class="dg"><h4>'+esc(g)+'</h4>'+by[g].map(function(d){
+          var link=d.file?'href="'+esc(d.file)+'" target="_blank" rel="noopener"':'href="#doc"';
+          return '<a class="dr" '+link+'><span class="dt">'+esc(d.title)+'</span><span class="dm">'+esc(d.meta)+'</span><span class="dx">'+esc(d.ext||'PDF')+'</span><span class="dd">'+DL+'</span></a>';
+        }).join('')+'</div>';
+      }).join('');
+      if(window.ScrollTrigger)ScrollTrigger.refresh();
+    }).catch(function(){});
+  })();
+
   /* ---------- новости (подгружаются из news.json, редактируются через admin.html) ---------- */
   (function(){
     var M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
