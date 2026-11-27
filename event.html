@@ -108,7 +108,7 @@
   var d=P(cur.date);
 
   document.title=cur.t+' — Современный город';
-  $('#eimg').src='zhk-photos/'+(cur.z==='all'?'novy':cur.z)+'.webp';
+  $('#eimg').src='zhk-photos/'+(cur.z==='all'?'novy':cur.z)+'.webp?v=2';
   $('#etag').textContent=NAME[cur.z];
   $('#ed').textContent=String(d.getDate()).padStart(2,'0');
   $('#em').textContent=MONG[d.getMonth()]+', '+DOWF[d.getDay()];
@@ -124,7 +124,7 @@
   /* другие мероприятия */
   $('#more').innerHTML=EV.filter(function(e){return e.id!==cur.id&&e.date>=TODAY}).slice(0,3).map(function(e){
     var dd=P(e.date);
-    return '<a class="card" href="event.html?id='+e.id+'"><img src="zhk-photos/'+(e.z==='all'?'novy':e.z)+'-600.webp" alt="" loading="lazy" decoding="async"><div class="tp"><span>'+esc(NAME[e.z])+'</span></div><div class="bt"><div class="d mono">'+String(dd.getDate()).padStart(2,'0')+'<small>'+DOW[dd.getDay()]+'</small></div><h3>'+esc(e.t)+'</h3><span class="tm">'+e.time+' · '+esc(e.place)+'</span></div><span class="ar">'+ARW+'</span></a>';
+    return '<a class="card" href="event.html?id='+e.id+'"><img src="zhk-photos/'+(e.z==='all'?'novy':e.z)+'-600.webp?v=2" alt="" loading="lazy" decoding="async"><div class="tp"><span>'+esc(NAME[e.z])+'</span></div><div class="bt"><div class="d mono">'+String(dd.getDate()).padStart(2,'0')+'<small>'+DOW[dd.getDay()]+'</small></div><h3>'+esc(e.t)+'</h3><span class="tm">'+e.time+' · '+esc(e.place)+'</span></div><span class="ar">'+ARW+'</span></a>';
   }).join('');
 
   /* календарь (.ics) */

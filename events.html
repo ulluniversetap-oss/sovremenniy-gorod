@@ -120,7 +120,7 @@
   /* ---------- карточки ---------- */
   function card(e,first){
     var d=P(e.date),all=e.z==='all',lab=all?'Во всех дворах':NAME[e.z];
-    var ph=all?'':'<img src="zhk-photos/'+e.z+'-600.webp" alt="" loading="lazy" decoding="async">';
+    var ph=all?'':'<img src="zhk-photos/'+e.z+'-600.webp?v=2" alt="" loading="lazy" decoding="async">';
     var pillTag=(first&&state.p==='up')?'<em>ближайшее</em>':'';
     return '<a class="card'+(all?' all':'')+'" href="event.html?id='+e.id+'">'+ph+
       '<div class="tp"><span>'+esc(lab)+'</span>'+pillTag+'</div>'+

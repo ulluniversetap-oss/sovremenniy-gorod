@@ -75,7 +75,7 @@ var PH={"geroi": "geroi", "novy": "novy", "semeyny": "semeyny", "severny": "seve
       if(!up.length)up=arr.slice(-5);
       var h=up.map(function(e,i){
         var ph=e.z&&e.z!=='all'&&PH[e.z],dm=e.date.slice(8,10)+'.'+e.date.slice(5,7);
-        return '<a class="ev'+(ph?' ph':'')+'" href="event.html?id='+e.id+'">'+(ph?'<img alt="" loading="lazy" decoding="async" src="zhk-photos/'+PH[e.z]+'-600.webp">':'')+'<div class="tp"><span>'+esc(names[e.z]||'')+'</span>'+(i===0&&e.date>=today?'<em>ближайшее</em>':'')+'</div><div class="bt"><b>'+esc(e.t)+'</b><div class="d mono-num">'+dm+'</div><span class="ev-ar">'+ARR_EV+'</span></div></a>';
+        return '<a class="ev'+(ph?' ph':'')+'" href="event.html?id='+e.id+'">'+(ph?'<img alt="" loading="lazy" decoding="async" src="zhk-photos/'+PH[e.z]+'-600.webp?v=2">':'')+'<div class="tp"><span>'+esc(names[e.z]||'')+'</span>'+(i===0&&e.date>=today?'<em>ближайшее</em>':'')+'</div><div class="bt"><b>'+esc(e.t)+'</b><div class="d mono-num">'+dm+'</div><span class="ev-ar">'+ARR_EV+'</span></div></a>';
       }).join('');
       $('#mq').innerHTML=h+h;
       if(window.ScrollTrigger)ScrollTrigger.refresh();

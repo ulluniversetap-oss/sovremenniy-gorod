@@ -116,14 +116,14 @@
   var q=new URLSearchParams(location.search),id=q.get('id')||'novy';
   var Z=ZHK.filter(function(z){return z.id===id})[0]||ZHK[1];
   document.title='ЖК «'+Z.n+'» — Современный город';
-  $('#zimg').src='zhk-photos/'+Z.id+'.webp';
+  $('#zimg').src='zhk-photos/'+Z.id+'.webp?v=2';
   $('#zn').textContent=Z.n;
   $('#addr').innerHTML=(Z.r?'<div class="rn"><span class="eyebrow">Район</span><p>'+esc(Z.r)+'</p></div>':'')+'<div class="ad"><span class="eyebrow">Адреса</span>'+Z.ad.map(function(a){return '<p><span>'+esc(a[0])+'</span> '+esc(a[1].join(', '))+'</p>'}).join('')+'</div>';
 
   var evs=EV.filter(function(e){return e.date>=TODAY&&(e.z===Z.id||e.z==='all')}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,4);
   $('#zevAll').href='events.html?zhk='+Z.id;
   $('#zevList').innerHTML=evs.map(function(e){var d=P(e.date),all=e.z==='all';
-    return '<a class="card'+(all?' all':'')+'" href="event.html?id='+e.id+'">'+(all?'':'<img src="zhk-photos/'+e.z+'-600.webp" alt="" loading="lazy" decoding="async">')+'<div class="tp"><span>'+(all?'Во всех дворах':esc(NAME[e.z]))+'</span></div><div class="bt"><div class="d mono">'+String(d.getDate()).padStart(2,'0')+'<small>'+DOW[d.getDay()]+'</small></div><h3>'+esc(e.t)+'</h3><span class="tm">'+e.time+' · '+esc(e.place)+'</span></div><span class="ar">'+ARW+'</span></a>'}).join('');
+    return '<a class="card'+(all?' all':'')+'" href="event.html?id='+e.id+'">'+(all?'':'<img src="zhk-photos/'+e.z+'-600.webp?v=2" alt="" loading="lazy" decoding="async">')+'<div class="tp"><span>'+(all?'Во всех дворах':esc(NAME[e.z]))+'</span></div><div class="bt"><div class="d mono">'+String(d.getDate()).padStart(2,'0')+'<small>'+DOW[d.getDay()]+'</small></div><h3>'+esc(e.t)+'</h3><span class="tm">'+e.time+' · '+esc(e.place)+'</span></div><span class="ar">'+ARW+'</span></a>'}).join('');
   if(!evs.length){var ge=$('#zevList');ge.outerHTML='<div class="none"><p>В ЖК «'+esc(Z.n)+'» ближайшие мероприятия ещё не назначены. Мы публикуем анонсы минимум за неделю.</p></div>'}
 
   var nws=NW.filter(function(e){return e.z===Z.id||e.z==='all'}).sort(function(a,b){return a.date<b.date?1:-1}).slice(0,3);
