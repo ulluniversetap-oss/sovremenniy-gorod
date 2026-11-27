@@ -366,8 +366,8 @@ h2.display,h3{text-wrap:balance}
 .nw .dt{font-size:12px;font-weight:400;letter-spacing:.01em;opacity:.6;font-variant-numeric:tabular-nums}
 .nw .tg{font-style:normal;font-size:12px;font-weight:400;padding:5px 11px;background:color-mix(in srgb,currentColor 11%,transparent);white-space:nowrap}
 .nw .tx{display:flex;flex-direction:column;gap:14px;padding-right:56px}
-.nw h3{font-weight:300;font-size:clamp(21px,1.9vw,28px);letter-spacing:-.04em;line-height:1.1;max-width:20ch}
-.nw a:first-child h3{font-size:clamp(30px,3.7vw,58px);line-height:1.04;max-width:15ch}
+.nw h3{font-weight:400;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.04em;line-height:1.1;max-width:20ch}
+.nw a:first-child h3{font-size:clamp(26px,3.1vw,50px);line-height:1.04;max-width:15ch}
 .nw p{font-size:14px;line-height:1.4;opacity:.6;max-width:44ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nw a:first-child p{font-size:16px;-webkit-line-clamp:3}
 .nw .ar{position:absolute;right:clamp(20px,2vw,32px);bottom:clamp(20px,2vw,32px);width:40px;height:40px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;transition:background .35s,color .35s,border-color .35s}
