@@ -392,7 +392,7 @@ h2.display,h3{text-wrap:balance}
 .ev .tp{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:12px}
 .ev .tp span{opacity:.8}
 .ev .tp em{font-style:normal;font-size:11px;padding:4px 9px;border:1px solid currentColor;border-radius:999px;opacity:.9;white-space:nowrap}
-.ev b{display:block;font-weight:300;font-size:clamp(16px,1.4vw,20px);letter-spacing:-.03em;line-height:1.15;margin-top:12px;max-width:16ch}
+.ev b{display:block;font-weight:300;font-size:clamp(16px,1.4vw,20px);letter-spacing:-.03em;line-height:1.15;margin-top:12px;max-width:none;text-wrap:balance}
 .ev .d{font-size:clamp(50px,5.2vw,80px);font-weight:300;letter-spacing:-.06em;line-height:.9}
 .ev .bt{display:flex;flex-direction:column;gap:14px}
 .ev-ar{position:absolute;right:20px;bottom:26px;width:32px;height:32px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;z-index:2;transition:background .3s,color .3s}
