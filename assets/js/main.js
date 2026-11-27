@@ -41,7 +41,7 @@ var PH={"geroi": "geroi", "novy": "novy", "semeyny": "semeyny", "severny": "seve
   function st(z){return z.w?'work':'ok'}
   bento.innerHTML=ZHK.map(function(z,i){
     var lbl=z.w?z.td:'без отключений',dot='<i class="dot'+(z.w?' w':'')+'"></i>';
-    var sub=z.h+' '+hn(z.h)+' · '+z.a;
+    var sub=[z.h+' '+hn(z.h)].concat(z.a.split(' · ')).map(function(t,k){return '<span class="sg">'+(k?'· ':'')+t+'</span>'}).join(' ');
     var media=PH[z.id]?'<img alt="ЖК «'+z.n+'»" loading="lazy" decoding="async" src="zhk-photos/'+PH[z.id]+'-900.webp">':facade(z.f,z.s,i);
     return '<a class="tl" href="zhk.html?id='+z.id+'" data-s="'+st(z)+'" data-ok="'+(z.ok?1:0)+'"><div class="tl-ph">'+media+'<span class="tl-st">'+dot+'<span class="tx">'+lbl+'</span></span></div><div class="tl-bt"><h3>'+z.n+'</h3><p>'+sub+'</p><span class="tl-ar">'+ARR+'</span></div></a>';
   }).join('')+'<a class="tl all" href="#docs"><div class="tl-bt"><h3>Все дома по адресам</h3><p>Реестр на '+TOTAL+' '+hn(TOTAL)+': найдите свой адрес и документы дома</p><span class="tl-ar">'+ARR+'</span></div></a>';

@@ -432,3 +432,4 @@ h2.display,h3{text-wrap:balance}
 @media(max-width:900px){.cols{grid-template-columns:1fr;gap:22px}.cols>div,.cols>div:first-child{padding:0;border:0}.foot .xh{opacity:.09;width:80vw;right:-20vw}}
 .rv{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important}}
+.tl .sg{white-space:nowrap}
