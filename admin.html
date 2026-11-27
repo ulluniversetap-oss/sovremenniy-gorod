@@ -20,7 +20,10 @@ label{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}
 input,textarea{width:100%;background:#121516;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;margin-bottom:14px}
 textarea{min-height:90px;resize:vertical}
 .row{display:flex;gap:12px}
-.row>div{flex:1}
+.row>div{flex:1;min-width:0}
+input,select,textarea{min-width:0;max-width:100%}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-height:44px}
+@media(max-width:560px){body{padding:24px 14px 80px}.card{padding:16px}.row.dt{flex-wrap:wrap}.row.dt>div{flex:1 1 calc(50% - 6px)}.row.dt>div:first-child{flex-basis:100%}}
 button{appearance:none;border:none;border-radius:8px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .btn-pri{background:var(--ink);color:var(--bg)}
 .btn-sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
@@ -90,7 +93,7 @@ select{width:100%;background:#121516;border:1px solid var(--line);border-radius:
   <div id="paneEvents" style="display:none">
     <div class="card">
       <h2 id="eFormTitle">Новое мероприятие</h2>
-      <div class="row">
+      <div class="row dt">
         <div><label for="eDate">Дата</label><input id="eDate" type="date"></div>
         <div><label for="eTime">Начало</label><input id="eTime" type="time"></div>
         <div><label for="eEnd">Конец</label><input id="eEnd" type="time"></div>
@@ -124,7 +127,7 @@ select{width:100%;background:#121516;border:1px solid var(--line);border-radius:
 
 <script>
 var OWNER='ulluniversetap-oss', REPO='sovremenniy-gorod', BRANCH='master';
-var ZHK=[['all','Все ЖК (мероприятие во всех дворах)'],['geroi','Герои поколений'],['novy','Новый'],['semeyny','Семейный'],['severny','Северный'],['bereg','Берег Волги'],['zenit','Зенит'],['granat','Гранат'],['tarifnaya','Тарифная'],['gvard35','На 35‑й Гвардейской'],['atlasova','Атласова']];
+var ZHK=[['all','Все ЖК'],['geroi','Герои поколений'],['novy','Новый'],['semeyny','Семейный'],['severny','Северный'],['bereg','Берег Волги'],['zenit','Зенит'],['granat','Гранат'],['tarifnaya','Тарифная'],['gvard35','На 35‑й Гвардейской'],['atlasova','Атласова']];
 var ZN={};ZHK.forEach(function(z){ZN[z[0]]=z[1]});
 var $=function(s){return document.querySelector(s)};
 var token=localStorage.getItem('sg_admin_token')||'';
