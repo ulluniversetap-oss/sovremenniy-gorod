@@ -466,7 +466,7 @@ html,body{background:var(--dk)}
 .ebody{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,720px);gap:clamp(32px,7vw,120px);padding:clamp(48px,6vw,96px) var(--gx) clamp(56px,7vw,104px)}
 .facts{display:flex;flex-direction:column;gap:6px;align-self:start;position:sticky;top:110px}
 .fc{display:flex;flex-direction:column;gap:8px;padding:18px 22px 20px;background:var(--slot)}
-.fc b{font-weight:300;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.03em;line-height:1.15}
+.fc b{font-weight:300;font-size:clamp(16px,1.25vw,18px);letter-spacing:-.03em;line-height:1.15}
 .acts2{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .sh{display:inline-flex;align-items:center;height:52px;padding:0 24px;background:var(--slot);font-size:14px;font-weight:500;transition:background .3s}
 .sh:hover{background:#383D40}
