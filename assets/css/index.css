@@ -433,3 +433,5 @@ h2.display,h3{text-wrap:balance}
 .rv{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important}}
 .tl .sg{white-space:nowrap}
+.cd{text-align:center}
+.cd h3{display:flex;align-items:center;justify-content:center}
