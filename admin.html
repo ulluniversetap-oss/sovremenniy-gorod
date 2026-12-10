@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Админка · Современный город</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/logo-mask.svg" type="image/svg+xml">
 <style>
+@font-face{font-family:'Golos Text';font-weight:400 600;font-display:swap;src:url(assets/fonts/golos-text-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-weight:400 600;font-display:swap;src:url(assets/fonts/golos-text-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Inter';font-weight:300 600;font-display:swap;src:url(assets/fonts/inter-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-weight:300 600;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 :root{--bg:#0E1011;--card:#1A1D1F;--ink:#EFEFED;--mut:#9AA0A3;--line:rgba(239,239,237,.14);--amber:#D7A33B;--ok:#4C9A6A;--bad:#D15B4F}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,sans-serif;min-height:100vh;padding:40px 20px 100px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;min-height:100vh;padding:40px 20px 100px}
 .wrap{max-width:760px;margin:0 auto}
 h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
 .sub{color:var(--mut);font-size:13px;margin:0 0 32px}
@@ -45,24 +48,87 @@ button{appearance:none;border:none;border-radius:8px;padding:10px 18px;font:inhe
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.tabs button{flex:1 1 auto;white-space:nowrap}@media(max-width:560px){.tabs{gap:6px}.tabs button{padding:10px 8px;font-size:13px}}.tabs button{background:transparent;border:1px solid var(--line);color:var(--mut)}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 select{width:100%;background:#121516;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;margin-bottom:14px}
 .top-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+
+/* ---------- экран входа ---------- */
+body.auth{padding:0;background:#F2F2F0;color:#16191B}
+body.auth .wrap{display:none}
+.login{display:none}
+body.auth .login{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.lg-art{position:relative;overflow:hidden;background:#1F2326 url(assets/img/house-night.webp) center/cover no-repeat;color:#EFEFED;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,56px)}
+.lg-art::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,17,.55) 0%,rgba(14,16,17,.15) 45%,rgba(14,16,17,.8) 100%)}
+.lg-art>*{position:relative}
+.lg-art img{width:clamp(110px,10vw,150px);height:auto}
+.lg-art h2{font-family:'Golos Text','Inter',sans-serif;font-weight:400;font-size:clamp(34px,4vw,64px);letter-spacing:-.045em;line-height:.95;margin:0 0 14px;max-width:11ch}
+.lg-art p{margin:0;font-size:14px;line-height:1.45;color:rgba(239,239,237,.72);max-width:36ch}
+.lg-side{display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,72px) clamp(20px,5vw,72px)}
+.lg-form{width:100%;max-width:400px}
+.lg-form .eb{font-size:12px;color:#6B7073;letter-spacing:.01em;margin:0 0 14px}
+.lg-form h1{font-family:'Golos Text','Inter',sans-serif;font-weight:400;font-size:clamp(34px,3.2vw,48px);letter-spacing:-.045em;line-height:.95;margin:0 0 clamp(28px,3vw,40px)}
+.fld{position:relative;margin-bottom:12px}
+.fld input{display:block;width:100%;height:58px;margin:0;padding:22px 16px 6px;background:#fff;border:1px solid rgba(22,25,27,.14);border-radius:0;color:#16191B;font:inherit;font-size:16px;transition:border-color .25s,box-shadow .25s}
+.fld input:focus{outline:none;border-color:#16191B;box-shadow:0 0 0 1px #16191B}
+.fld label{position:absolute;left:16px;top:19px;margin:0;font-size:15px;color:#6B7073;pointer-events:none;transition:top .2s,font-size .2s}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label{top:9px;font-size:11px}
+.fld .eye{position:absolute;right:6px;top:9px;width:40px;height:40px;padding:0;background:none;color:#6B7073;display:grid;place-items:center;border-radius:0}
+.fld .eye:hover{color:#16191B}
+.fld .eye svg{width:18px;height:18px}
+.lg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 26px;font-size:13px;color:#6B7073}
+.chk{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:13px;color:#16191B;cursor:pointer;user-select:none}
+.chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;padding:0;border:1px solid rgba(22,25,27,.3);background:#fff;border-radius:0;display:grid;place-items:center;cursor:pointer}
+.chk input:checked{background:#16191B;border-color:#16191B}
+.chk input:checked::after{content:'';width:9px;height:5px;border:solid #F2F2F0;border-width:0 0 1.6px 1.6px;transform:translate(0,-1px) rotate(-45deg)}
+.lg-btn{display:flex;width:100%;height:56px;padding:0;background:none;border-radius:0;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.lg-btn b{flex:1;display:flex;align-items:center;justify-content:center;background:#16191B;color:#F2F2F0;font-weight:500}
+.lg-btn i{width:56px;display:grid;place-items:center;background:#D6D6D3;color:#16191B;transition:background .3s,color .3s}
+.lg-btn i svg{width:16px;height:16px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.lg-btn:hover i{background:#16191B;color:#F2F2F0}.lg-btn:hover i svg{transform:rotate(45deg)}
+.lg-btn:disabled{opacity:.55;cursor:wait}
+.lg-err{min-height:20px;margin:14px 0 0;font-size:13px;color:#C2483C}
+.lg-foot{margin-top:clamp(32px,5vw,56px);padding-top:18px;border-top:1px solid rgba(22,25,27,.12);font-size:12px;line-height:1.5;color:#6B7073}
+.lg-foot a{color:#16191B;text-decoration:none;border-bottom:1px solid rgba(22,25,27,.25)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media(max-width:820px){
+  body.auth .login{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .lg-art{min-height:240px;gap:40px}
+  .lg-art h2{font-size:34px}
+  .lg-side{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+/* верхняя панель после входа */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.topbar img{width:74px;height:auto;display:block}
+.topbar button{padding:8px 14px;font-size:13px}
 </style>
 </head>
-<body>
+<body class="auth">
+<div class="login" id="login">
+  <div class="lg-art">
+    <img src="logo.svg" alt="Современный город">
+    <div>
+      <h2>Панель управления сайтом</h2>
+      <p>Новости, мероприятия и документы для жителей. Изменения появляются на сайте примерно через минуту после сохранения.</p>
+    </div>
+  </div>
+  <div class="lg-side">
+    <form class="lg-form" id="lgForm" autocomplete="on" novalidate>
+      <p class="eb">sovgor.ru · для сотрудников</p>
+      <h1>Вход</h1>
+      <div class="fld"><input id="lgUser" name="username" type="text" autocomplete="username" placeholder=" " autocapitalize="none" spellcheck="false" required><label for="lgUser">Логин</label></div>
+      <div class="fld"><input id="lgPass" name="password" type="password" autocomplete="current-password" placeholder=" " required><label for="lgPass">Пароль</label>
+        <button class="eye" type="button" id="lgEye" aria-label="Показать пароль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="lg-row"><label class="chk"><input type="checkbox" id="lgRemember" checked>Запомнить меня</label></div>
+      <button class="lg-btn" type="submit" id="lgBtn"><b>Войти</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></button>
+      <p class="lg-err" id="lgErr" role="alert"></p>
+      <p class="lg-foot">Нет доступа или забыли пароль? Обратитесь к администратору сайта. Срочные вопросы жителей: <a href="tel:+79195434503">+7 (919) 543-45-03</a>.</p>
+    </form>
+  </div>
+</div>
 <div class="wrap">
+  <div class="topbar"><img src="logo.svg" alt="Современный город" style="filter:none"><button class="btn-sec" id="logout" type="button">Выйти</button></div>
   <h1>Админка сайта</h1>
   <p class="sub">Новости, мероприятия и документы. После сохранения изменения появляются на сайте примерно через минуту.</p>
-
-  <div class="card" id="authCard">
-    <h2>Доступ</h2>
-    <label for="tok">Ключ доступа</label>
-    <input id="tok" type="password" placeholder="Вставьте ключ доступа">
-    <div class="row">
-      <div><button class="btn-pri" id="saveTok">Войти</button></div>
-      <div><button class="btn-sec" id="clearTok">Выйти</button></div>
-    </div>
-    <p class="hint">Ключ хранится только в этом браузере. Если у вас его нет, обратитесь к администратору сайта.</p>
-    <div class="status" id="authStatus"></div>
-  </div>
+  <div class="status" id="authStatus" style="margin:-18px 0 18px"></div>
 
   <div class="tabs" id="tabs" style="display:none">
     <button class="on" data-tab="news">Новости</button>
@@ -422,21 +488,40 @@ $('#dSave').addEventListener('click',function(){
 });
 
 /* ---------- вход ---------- */
-$('#saveTok').addEventListener('click',function(){
-  token=$('#tok').value.trim();
-  if(!token){setStatus($('#authStatus'),'Вставьте ключ доступа.','bad');return}
-  localStorage.setItem('sg_admin_token',token);load();
+var AUTH_KEY='sg_admin_auth';
+function b64u(x){return btoa(unescape(encodeURIComponent(x)))}
+function getKey(auth){
+  return fetch('admin-key.json',{cache:'no-store',headers:{'X-Admin-Auth':'Basic '+auth}}).then(function(r){
+    if(r.status===401||r.status===403)throw new Error('auth');
+    if(!r.ok)throw new Error('http '+r.status);
+    return r.json();
+  }).then(function(j){if(!j||!j.token)throw new Error('nokey');return j.token});
+}
+function enter(t){token=t;document.body.classList.remove('auth');load()}
+function showErr(m){var e=$('#lgErr');e.textContent=m;var f=$('#lgForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
+$('#lgEye').addEventListener('click',function(){var p=$('#lgPass'),v=p.type==='password';p.type=v?'text':'password';this.setAttribute('aria-label',v?'Скрыть пароль':'Показать пароль')});
+$('#lgForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var u=$('#lgUser').value.trim(),p=$('#lgPass').value;
+  if(!u||!p){showErr('Введите логин и пароль.');return}
+  var btn=$('#lgBtn');btn.disabled=true;$('#lgBtn b').textContent='Проверяю…';$('#lgErr').textContent='';
+  var auth=b64u(u+':'+p);
+  getKey(auth).then(function(t){
+    (($('#lgRemember').checked)?localStorage:sessionStorage).setItem(AUTH_KEY,auth);
+    $('#lgPass').value='';enter(t);
+  }).catch(function(e){
+    showErr(e.message==='auth'?'Неверный логин или пароль.':'Не удалось войти. Попробуйте ещё раз или обратитесь к администратору.');
+  }).then(function(){btn.disabled=false;$('#lgBtn b').textContent='Войти'});
 });
-$('#clearTok').addEventListener('click',function(){
-  localStorage.removeItem('sg_admin_token');token='';
-  $('#tabs').style.display='none';$('#paneNews').style.display='none';$('#paneEvents').style.display='none';$('#paneDocs').style.display='none';
-  $('#tok').value='';setStatus($('#authStatus'),'Ключ удалён из этого браузера.');
+$('#logout').addEventListener('click',function(){
+  localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(AUTH_KEY);localStorage.removeItem('sg_admin_token');token='';
+  location.reload();
 });
-/* ключ может лежать на сервере за паролем (admin-key.json) — тогда вводить его не нужно */
-fetch('admin-key.json',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){
-  if(j&&j.token){token=j.token;$('#authCard').style.display='none';load()}
-  else if(token){$('#tok').value=token;load()}
-});
+(function(){
+  var saved=localStorage.getItem(AUTH_KEY)||sessionStorage.getItem(AUTH_KEY);
+  if(saved){getKey(saved).then(enter).catch(function(){localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(AUTH_KEY)})}
+  setTimeout(function(){if(document.body.classList.contains('auth'))$('#lgUser').focus()},50);
+})();
 </script>
 </body>
 </html>
