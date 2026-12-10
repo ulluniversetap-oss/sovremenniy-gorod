@@ -50,17 +50,17 @@ select{width:100%;background:#121516;border:1px solid var(--line);border-radius:
 <body>
 <div class="wrap">
   <h1>Админка сайта</h1>
-  <p class="sub">Новости и мероприятия. После сохранения изменения появляются на сайте примерно через минуту.</p>
+  <p class="sub">Новости, мероприятия и документы. После сохранения изменения появляются на сайте примерно через минуту.</p>
 
   <div class="card" id="authCard">
     <h2>Доступ</h2>
-    <label for="tok">GitHub token (personal access token с правом Contents: Read and write на репозиторий sovremenniy-gorod)</label>
-    <input id="tok" type="password" placeholder="ghp_... или github_pat_...">
+    <label for="tok">Ключ доступа</label>
+    <input id="tok" type="password" placeholder="Вставьте ключ доступа">
     <div class="row">
       <div><button class="btn-pri" id="saveTok">Войти</button></div>
-      <div><button class="btn-sec" id="clearTok">Выйти / забыть токен</button></div>
+      <div><button class="btn-sec" id="clearTok">Выйти</button></div>
     </div>
-    <p class="hint">Токен хранится только в этом браузере (localStorage) и используется, чтобы сайт мог сам закоммитить правки в GitHub. Создать токен: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained → repo <b>sovremenniy-gorod</b> → permission <b>Contents: Read and write</b>.</p>
+    <p class="hint">Ключ хранится только в этом браузере. Если у вас его нет, обратитесь к администратору сайта.</p>
     <div class="status" id="authStatus"></div>
   </div>
 
@@ -191,7 +191,7 @@ function load(){
     setStatus($('#authStatus'),'Готово, вы авторизованы.','ok');
     $('#tabs').style.display='flex';showTab(currentTab);renderNews();renderEvents();renderDocs();
   }).catch(function(e){
-    setStatus($('#authStatus'),'Ошибка: '+e.message+'. Проверьте токен и права.','bad');
+    setStatus($('#authStatus'),'Ошибка: '+e.message+'. Проверьте ключ доступа.','bad');
   });
 }
 var currentTab='news';
@@ -424,13 +424,13 @@ $('#dSave').addEventListener('click',function(){
 /* ---------- вход ---------- */
 $('#saveTok').addEventListener('click',function(){
   token=$('#tok').value.trim();
-  if(!token){setStatus($('#authStatus'),'Вставьте токен.','bad');return}
+  if(!token){setStatus($('#authStatus'),'Вставьте ключ доступа.','bad');return}
   localStorage.setItem('sg_admin_token',token);load();
 });
 $('#clearTok').addEventListener('click',function(){
   localStorage.removeItem('sg_admin_token');token='';
   $('#tabs').style.display='none';$('#paneNews').style.display='none';$('#paneEvents').style.display='none';$('#paneDocs').style.display='none';
-  $('#tok').value='';setStatus($('#authStatus'),'Токен удалён из браузера.');
+  $('#tok').value='';setStatus($('#authStatus'),'Ключ удалён из этого браузера.');
 });
 if(token){$('#tok').value=token;load()}
 </script>
