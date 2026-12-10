@@ -161,12 +161,19 @@ var PH={"geroi": "geroi", "novy": "novy", "semeyny": "semeyny", "severny": "seve
       e.preventDefault();
       var name=$('#leadName').value.trim(),phone=$('#leadPhone').value.trim(),zhk=$('#leadZhk').value,msg=$('#leadMsg').value.trim();
       if(!phone){$('#leadPhone').focus();return}
-      var lines=['Имя: '+(name||'—'),'Телефон: '+phone];
-      if(zhk)lines.push('ЖК: '+(ZHKN[zhk]||zhk));
-      if(msg)lines.push('Комментарий: '+msg);
-      var subject=encodeURIComponent('Заявка с сайта'+(name?' — '+name:'')),body=encodeURIComponent(lines.join('\n'));
-      location.href='mailto:info@sovgorod.example?subject='+subject+'&body='+body;
-      leadForm.hidden=true;leadOk.classList.add('show');
+      var LEAD_ENDPOINT='';
+      var done=function(){leadForm.hidden=true;leadOk.classList.add('show')};
+      if(!LEAD_ENDPOINT){
+        var lines=['Имя: '+(name||'—'),'Телефон: '+phone];
+        if(zhk)lines.push('ЖК: '+(ZHKN[zhk]||zhk));
+        if(msg)lines.push('Комментарий: '+msg);
+        location.href='mailto:info@sovgorod.example?subject='+encodeURIComponent('Заявка с сайта'+(name?' — '+name:''))+'&body='+encodeURIComponent(lines.join('\n'));
+        done();return;
+      }
+      var btn=leadForm.querySelector('button[type=submit]');if(btn)btn.disabled=true;
+      fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,zhk:zhk?(ZHKN[zhk]||zhk):'',msg:msg,page:location.href})})
+        .then(function(r){return r.json()}).then(function(j){if(btn)btn.disabled=false;if(j&&j.ok)done();else alert('Не удалось отправить заявку. Позвоните: +7 (919) 543-45-03')})
+        .catch(function(){if(btn)btn.disabled=false;alert('Не удалось отправить заявку. Позвоните: +7 (919) 543-45-03')});
     });
   }
 
