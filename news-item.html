@@ -7,7 +7,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/logo-mask.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/news-item.css?v=20261123">
+<link rel="stylesheet" href="assets/css/news-item.css?v=20261144">
 <div id="sg" class="pg">
   <div class="ruler" aria-hidden="true"><div class="ticks"></div><div class="fill" id="fill"></div><div id="lbls"></div></div>
 
@@ -107,8 +107,11 @@
     $('#nb').innerHTML=b;
     if(cur.files)$('#nf').innerHTML='<div class="files">'+cur.files.map(function(f){return '<a class="file" href="#"><span><b>'+esc(f[0])+'</b><small>'+esc(f[1])+'</small></span>'+DL+'</a>'}).join('')+'</div>';
 
-    /* другие новости: сначала того же ЖК, потом остальные */
-    var rest=NW.filter(function(e){return e.id!==cur.id}).sort(function(a,b){return (b.z===cur.z)-(a.z===cur.z)||(a.date<b.date?1:-1)}).slice(0,3);
+    /* другие новости: только этого же ЖК и общие для всех ЖК; новости других ЖК не показываем */
+    var rest=NW.filter(function(e){return e.id!==cur.id&&(e.z===cur.z||e.z==='all')}).sort(function(a,b){return (b.z===cur.z)-(a.z===cur.z)||(a.date<b.date?1:-1)}).slice(0,3);
+    var more=$('.emore');
+    if(!rest.length){more.style.display='none'}
+    else if(cur.z!=='all'){more.querySelector('h2').textContent='Ещё новости ЖК «'+NAME[cur.z]+'»';more.querySelector('.all').href='news.html?zhk='+cur.z}
     $('#more').innerHTML=rest.map(function(e){var d=P(e.date);
       return '<a class="nc" href="news-item.html?id='+e.id+'"><div class="tp"><span class="dt">'+d.getDate()+' '+MONG[d.getMonth()]+'</span><em class="tg">'+esc(NAME[e.z])+'</em></div><div class="tx"><h3>'+esc(e.t)+'</h3><p>'+esc(e.tx||e.lead||'')+'</p></div><span class="ar">'+ARW+'</span></a>'}).join('');
 

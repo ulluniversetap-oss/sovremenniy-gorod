@@ -509,3 +509,8 @@ html,body{background:var(--dk)}
 .nhead{background:#242A2D;margin-bottom:clamp(40px,5vw,72px);padding-bottom:clamp(48px,6vw,96px)}
 .nhead .etag{background:rgba(239,239,237,.12)}
 
+/* «Другие новости» — светлая полоса, чтобы не сливаться с тёмной страницей и подвалом */
+#sg.pg .emore{--ink:#16191B;--mut:#6B7073;--line:rgba(22,25,27,.14);--slot:#FFFFFF;--dki:#16191B;--dk:#F2F2F0;background:#F2F2F0;color:#16191B;padding-top:clamp(56px,7vw,104px)}
+#sg.pg .emore .nc{box-shadow:none}
+#sg.pg .emore .nc .tg{background:#F2F2F0;box-shadow:none}
+#sg.pg .emore .nc:hover .tg{background:rgba(242,242,240,.14)}
