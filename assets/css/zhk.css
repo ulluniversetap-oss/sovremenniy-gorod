@@ -546,3 +546,10 @@ html,body{background:var(--dk)}
 .sec .grid.e .card:nth-child(4) img{object-position:50% 20%;transform:scale(1.2)}
 .sec .grid.e .card:nth-child(n+2):hover img{transform:scale(1.18)}
 
+/* контраст плашек и кнопок на тёмном фоне */
+.nc{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent)}
+.nc .tg{background:color-mix(in srgb,currentColor 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 28%,transparent)}
+.nc .ar{background:color-mix(in srgb,currentColor 12%,transparent);border-color:color-mix(in srgb,currentColor 55%,transparent);transition:background .35s,color .35s,border-color .35s}
+.nc:hover .ar{background:var(--dk);color:var(--dki);border-color:var(--dk)}
+.sec .btn i{background:color-mix(in srgb,var(--ink) 20%,var(--bg))}
+.sec .btn:hover i{background:var(--ink);color:var(--bg)}
