@@ -161,7 +161,7 @@ var PH={"geroi": "geroi", "novy": "novy", "semeyny": "semeyny", "severny": "seve
       e.preventDefault();
       var name=$('#leadName').value.trim(),phone=$('#leadPhone').value.trim(),zhk=$('#leadZhk').value,msg=$('#leadMsg').value.trim();
       if(!phone){$('#leadPhone').focus();return}
-      var LEAD_ENDPOINT='';
+      var LEAD_ENDPOINT='https://sovgorleads.ulluniversetap.workers.dev';
       var done=function(){leadForm.hidden=true;leadOk.classList.add('show')};
       if(!LEAD_ENDPOINT){
         var lines=['Имя: '+(name||'—'),'Телефон: '+phone];
