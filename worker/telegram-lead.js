@@ -5,6 +5,11 @@
  *   TG_BOT_TOKEN     — токен бота от @BotFather               (Secret)
  *   TG_CHAT_ID       — ID группы, например -1001234567890     (Secret)
  *   ALLOWED_ORIGINS  — https://sovgor.ru,https://www.sovgor.ru (Text)
+ *
+ * Мессенджер MAX (необязательно, без этих переменных заявки идут только в Telegram):
+ *   MAX_BOT_TOKEN    — токен бота из MAX для партнёров (Secret)
+ *   MAX_CHAT_ID      — ID группы MAX, например -73512345678901 (Secret)
+ *   MAX_API_HOST     — необязательно, по умолчанию https://platform-api.max.ru
  */
 const MAX_BODY = 4096;
 
@@ -47,12 +52,30 @@ export default {
     if (d.msg) lines.push('💬 Комментарий: ' + esc(d.msg, 600));
     if (d.page) lines.push('🔗 Страница: ' + esc(d.page, 200));
 
-    const tg = await fetch('https://api.telegram.org/bot' + env.TG_BOT_TOKEN + '/sendMessage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.TG_CHAT_ID, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true }),
-    });
-    if (!tg.ok) return json({ ok: false, error: 'telegram' }, 502, h);
+    const sendTg = () => {
+      if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return Promise.resolve(null);
+      return fetch('https://api.telegram.org/bot' + env.TG_BOT_TOKEN + '/sendMessage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: env.TG_CHAT_ID, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true }),
+      }).then((r) => r.ok);
+    };
+    // MAX: POST /messages?chat_id=…, токен в заголовке Authorization, текст без HTML.
+    const sendMax = () => {
+      if (!env.MAX_BOT_TOKEN || !env.MAX_CHAT_ID) return Promise.resolve(null);
+      const host = String(env.MAX_API_HOST || 'https://platform-api.max.ru').replace(/\/+$/, '');
+      const plain = lines.join('\n').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      return fetch(host + '/messages?chat_id=' + encodeURIComponent(env.MAX_CHAT_ID), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: env.MAX_BOT_TOKEN },
+        body: JSON.stringify({ text: plain.slice(0, 3900) }),
+      }).then(async (r) => { if (!r.ok) console.log('max', r.status, (await r.text()).slice(0, 300)); return r.ok; });
+    };
+
+    const res = await Promise.allSettled([sendTg(), sendMax()]);
+    const ok = res.map((x) => (x.status === 'fulfilled' ? x.value : false));
+    // успех, если ушло хотя бы в один настроенный канал
+    if (!ok.some((v) => v === true)) return json({ ok: false, error: 'send' }, 502, h);
     return json({ ok: true }, 200, h);
   },
 };
