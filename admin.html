@@ -432,7 +432,11 @@ $('#clearTok').addEventListener('click',function(){
   $('#tabs').style.display='none';$('#paneNews').style.display='none';$('#paneEvents').style.display='none';$('#paneDocs').style.display='none';
   $('#tok').value='';setStatus($('#authStatus'),'Ключ удалён из этого браузера.');
 });
-if(token){$('#tok').value=token;load()}
+/* ключ может лежать на сервере за паролем (admin-key.json) — тогда вводить его не нужно */
+fetch('admin-key.json',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){
+  if(j&&j.token){token=j.token;$('#authCard').style.display='none';load()}
+  else if(token){$('#tok').value=token;load()}
+});
 </script>
 </body>
 </html>
