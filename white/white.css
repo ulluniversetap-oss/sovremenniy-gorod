@@ -30,3 +30,9 @@
 /* 2 · дом: сначала дневной, при прокрутке снизу проявляется вечерний */
 #sg .principle.wl .house .hi{aspect-ratio:2000/1125}
 @media(max-width:900px){#sg .principle.wl .house .hi{aspect-ratio:4/3}}
+
+/* 6 · карточки мероприятий: без градиента сверху/снизу — ровное затемнение, фото светлее */
+#sg .ev img{filter:none}
+#sg .ev:hover img{filter:brightness(1.06)}
+#sg .ev.ph::after{background:rgba(10,12,13,.4)}
+#sg .ev.ph{text-shadow:0 1px 12px rgba(0,0,0,.25)}
