@@ -43,3 +43,6 @@
 #sg .nw .tg{box-shadow:none;background:color-mix(in srgb,currentColor 8%,transparent)}
 #sg .nw .ar{border:0;background:color-mix(in srgb,currentColor 8%,transparent)}
 #sg .nw a:hover .ar{background:var(--bg);color:var(--ink)}
+
+/* 4 · шкала над карточками: убираем её цифры — номер уже есть на самой карточке */
+#sg .asm .dial .tl{display:none}
