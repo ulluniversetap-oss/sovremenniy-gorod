@@ -26,3 +26,7 @@
 /* 6 · events: серая полоса */
 #sg .events{background:var(--gr)}
 #sg .events .btn i{background:color-mix(in srgb,var(--ink) 12%,var(--gr))}
+
+/* 2 · дом: сначала дневной, при прокрутке снизу проявляется вечерний */
+#sg .principle.wl .house .hi{aspect-ratio:2000/1125}
+@media(max-width:900px){#sg .principle.wl .house .hi{aspect-ratio:4/3}}
