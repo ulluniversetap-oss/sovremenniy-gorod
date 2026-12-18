@@ -11,6 +11,7 @@
 }
 
 /* 2 · about: ступени заходят на фото и переходят в следующий светлый блок */
+#sg .principle.wl{--dk:#DADAD5;background:#DADAD5}
 #sg .principle.wl .chips span{background:rgba(22,25,27,.06)}
 
 /* 4 · asm: карточки белые на сером */
