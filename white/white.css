@@ -1,0 +1,27 @@
+/* Тестовая светлая версия главной (/white/): блоки через один — светло-серые.
+   Порядок: 1 hero (тёмный, видео) · 2 about (серый) · 3 objects (светлый) · 4 asm (серый)
+   · 5 docs (светлый) · 6 events (серый) · 7 news (светлый) · 8 контакты (тёмный). */
+:root{--gr:#E6E6E2}
+
+/* бывшие тёмные блоки: переопределяем «тёмную» палитру на светлую */
+#sg .wl{
+  --dk:var(--gr);--dki:#16191B;--dkm:#6B7073;--dkl:rgba(22,25,27,.16);
+  --ink:#16191B;--mut:#6B7073;--line:rgba(22,25,27,.16);
+  background:var(--gr);color:#16191B
+}
+
+/* 2 · about: ступени заходят на фото и переходят в следующий светлый блок */
+#sg .principle.wl .chips span{background:rgba(22,25,27,.06)}
+
+/* 4 · asm: карточки белые на сером */
+#sg .asm.wl{--bg:var(--gr)}
+#sg .asm.wl .cd{background:#FFFFFF;border-color:rgba(22,25,27,.08)}
+#sg .asm.wl .cd img{mix-blend-mode:multiply}
+#sg .asm.wl .dial .tk.l{background:rgba(22,25,27,.45)}
+
+/* 5 · docs: был тёмно-серый (slot), делаем светлым, строки — на белом фоне не нужны */
+#sg .docsec{background:var(--bg);--slot:var(--bg)}
+
+/* 6 · events: серая полоса */
+#sg .events{background:var(--gr)}
+#sg .events .btn i{background:color-mix(in srgb,var(--ink) 12%,var(--gr))}

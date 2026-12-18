@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /admin.html
 Disallow: /web/
+Disallow: /white/
 Sitemap: https://sovgor.ru/sitemap.xml

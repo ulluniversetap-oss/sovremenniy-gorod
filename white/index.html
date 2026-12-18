@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Современный город</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Управляющая компания «Современный город»: состояние домов и подготовка к зиме по каждому ЖК, новости, мероприятия и обращения жителей.">
+<base href="/">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:url" content="https://sovgor.ru/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Современный город">
+<meta property="og:description" content="Управляющая компания «Современный город»: состояние домов и подготовка к зиме по каждому ЖК, новости, мероприятия и обращения жителей.">
+<meta name="theme-color" content="#F2F2F0">
+<link rel="icon" href="assets/img/logo-mask.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/video/hero-poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/index.css?v=20261140">
+<link rel="stylesheet" href="white/white.css?v=1">
+<script defer src="assets/vendor/gsap.min.js?v=20261139"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js?v=20261139"></script>
+<script defer src="assets/js/main.js?v=20261143"></script>
+</head>
+<body>
+
+<div id="sg">
+  <div class="alert" id="alert" role="status" hidden></div>
+  <div class="ruler" aria-hidden="true"><div class="ticks"></div><div class="fill" id="fill"></div><div id="lbls"></div></div>
+
+  <header class="top">
+    <a class="logo" href="white/#top" aria-label="Современный город — на главную"><span class="lg" role="img" aria-label="Современный город"></span></a>
+    <nav class="main">
+      <a class="roll" href="white/#objects"><span data-t="Объекты">Объекты</span></a>
+      <a class="roll" href="events.html" target="_blank" rel="noopener"><span data-t="Мероприятия">Мероприятия</span></a>
+      <a class="roll" href="news.html" target="_blank" rel="noopener"><span data-t="Новости">Новости</span></a>
+      <a class="roll" href="white/#docs"><span data-t="Документы">Документы</span></a>
+      <a class="roll" href="white/#about"><span data-t="О компании">О компании</span></a>
+      <a class="roll" href="white/#contacts"><span data-t="Контакты">Контакты</span></a>
+    </nav>
+    <div class="hd-r"><a class="ph mono" href="tel:+79195434503">+7 (919) 543-45-03</a><button class="sq" id="mbtn" aria-label="Меню"><i></i></button></div>
+  </header>
+  <div class="menu-scrim" id="menuScrim"></div>
+  <div class="menu" id="menu">
+    <a href="white/#objects">Объекты</a><a href="events.html" target="_blank" rel="noopener">Мероприятия</a><a href="news.html" target="_blank" rel="noopener">Новости</a><a href="white/#docs">Документы</a><a href="white/#about">О компании</a><a href="white/#contacts">Контакты</a>
+    <div class="menu-foot">
+      <a class="menu-tel" href="tel:+79195434503">+7 (919) 543-45-03</a>
+      <span class="menu-sub mono">диспетчерская · круглосуточно</span>
+    </div>
+    <button class="btn lt menu-lead" id="leadBtnMenu" type="button"><b>Оставить заявку</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero dark" id="top" data-dark>
+    <div class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.webp">
+        <source src="assets/video/hero-compressed.mp4" type="video/mp4">
+      </video>
+      <div class="scrim"></div>
+    </div>
+    <h1 class="display"><span class="ln mu"><span>Дом работает&nbsp;— вы&nbsp;живёте.</span></span><span class="ln"><span>Управляющая компания</span></span><span class="ln"><span>Современный город</span></span></h1>
+    <dl class="stats">
+      <div><dt class="mono">диспетчерская</dt><dd>24/7</dd></div>
+      <div><dt class="mono">домов в управлении</dt><dd>10 ЖК · 47</dd></div>
+      <div><dt class="mono">готовы к зиме</dt><dd>45 из 47</dd></div>
+    </dl>
+    <div class="dial">
+      <button class="btn lt" id="leadBtn" type="button"><b>Оставить заявку</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></button>
+    </div>
+    <div class="sub">
+      <p>Следим за инженерными системами, чистотой и двором. <span>Предупреждаем о работах заранее и отвечаем на все возникшие вопросы по существу.</span></p>
+    </div>
+  </section>
+
+  <!-- ЗАЯВКА -->
+  <div class="lead-scrim" id="leadScrim"></div>
+  <div class="lead-modal" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="leadTitle" aria-hidden="true">
+    <button class="lead-close" id="leadClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+    <form class="lf" id="leadForm">
+      <h2 class="display" id="leadTitle">Оставить заявку</h2>
+      <p class="sub">Ответим в течение рабочего дня. Для срочных проблем звоните в диспетчерскую — она работает круглосуточно.</p>
+      <label for="leadName">Имя</label>
+      <input id="leadName" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+      <label for="leadPhone">Телефон</label>
+      <input id="leadPhone" type="tel" name="phone" autocomplete="tel" placeholder="+7 ___ ___-__-__" required>
+      <label for="leadZhk">Жилой комплекс</label>
+      <select id="leadZhk" name="zhk">
+        <option value="">Не знаю / другое</option>
+        <option value="geroi">Герои поколений</option>
+        <option value="novy">Новый</option>
+        <option value="semeyny">Семейный</option>
+        <option value="severny">Северный</option>
+        <option value="bereg">Берег Волги</option>
+        <option value="zenit">Зенит</option>
+        <option value="granat">Гранат</option>
+        <option value="tarifnaya">Тарифная</option>
+        <option value="gvard35">На 35‑й Гвардейской</option>
+        <option value="atlasova">Атласова</option>
+      </select>
+      <label for="leadMsg">Комментарий</label>
+      <textarea id="leadMsg" name="message" placeholder="Коротко опишите вопрос — необязательно"></textarea>
+      <button class="btn" type="submit"><b>Отправить заявку</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></button>
+      <p class="fine">Нажимая «Отправить», вы соглашаетесь на обработку персональных данных.</p>
+    </form>
+    <div class="lead-ok" id="leadOk">
+      <h2 class="display">Заявка отправлена</h2>
+      <p>Спасибо! Мы получили вашу заявку и свяжемся с вами в ближайшее время. Если вопрос срочный, позвоните в диспетчерскую: +7 (919) 543-45-03.</p>
+      <button class="btn" id="leadOkClose" type="button"><b>Закрыть</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 3 10 10M13 3 3 13"/></svg></i></button>
+    </div>
+  </div>
+
+  <!-- ПРИНЦИП -->
+  <section class="principle wl" id="about">
+    <div class="grid">
+      <h2 class="display rv">Управление,<br class="mb2"> которое работает<br><span class="nw3">как инженерная система</span></h2>
+      <p class="txt rv">Сначала мы называем <em>срок и ответственного</em>,<br class="mb"> потом чиним. <br class="dk">Заявка, мастер, результат:<br class="mb"> каждый шаг виден жителю.</p>
+    </div>
+    <figure class="house" id="house">
+      <div class="hi"><img width="2000" height="1253" decoding="async" class="hd" alt="Жилой дом ночью, свет в окнах" src="assets/img/house-night.webp"><img width="2000" height="1253" decoding="async" class="hl" alt="" aria-hidden="true" src="assets/img/house-lit.webp"></div>
+      <figcaption><a href="white/#objects">Все дома под нашей заботой</a><span>Волгоград · обслуживаем днём и ночью</span></figcaption>
+    </figure>
+    <div class="stair stacked">
+      <div class="st" style="--i:0"><div class="n mono">01</div><h3>Приняли заявку</h3><p>Звонок или сообщение.<br>Номер заявки сразу у вас.</p></div>
+      <div class="st" style="--i:1"><div class="n mono">02</div><h3>Назначили мастера</h3><p>Ответственный и срок. Без «ждите звонка».</p></div>
+      <div class="st" style="--i:2"><div class="n mono">03</div><h3>Устранили</h3><p>Работа выполнена,<br>фото результата в заявке.</p></div>
+      <div class="st" style="--i:3"><div class="n mono">04</div><h3>Отчитались</h3><p>Закрыли заявку,<br>показали в отчёте дома.</p></div>
+    </div>
+  </section>
+
+  <!-- ОБЪЕКТЫ -->
+  <section class="objs" id="objects">
+    <div class="sec-h">
+      <h2 class="display rv">Дома под нашей<br class="mb"> заботой</h2>
+      <p class="lead rv">Найдите свой ЖК: что происходит сегодня, документы дома и контакты управляющего.</p>
+    </div>
+    <div class="bento" id="bento"></div>
+    <div class="bento-dots" id="bentoDots" aria-hidden="true"></div>
+  </section>
+
+  <!-- СБОРКА ДОМА -->
+  <section class="asm static wl" id="asm">
+    <div class="asm-pin">
+      <div class="dial" id="adial" aria-hidden="true"><div class="dial-in" id="adin"></div><i class="dial-pt"></i></div>
+      <div class="cards" id="cards"><article class="cd"><div class="cd-n mono">01</div><h3>Подвал и коммуникации</h3><img width="986" height="307" decoding="async" alt="" src="assets/img/card-1.webp"><p>Держим подвалы сухими и закрытыми, следим за вводами труб и кабелей в дом.</p></article><article class="cd"><div class="cd-n mono">02</div><h3>Отопление, вода, электричество</h3><img width="987" height="345" decoding="async" alt="" src="assets/img/card-2.webp"><p>Обслуживаем тепловой узел и электрощитовые. Каждое лето промываем и опрессовываем систему отопления.</p></article><article class="cd"><div class="cd-n mono">03</div><h3>Подъезды и лифты</h3><img width="1009" height="379" decoding="async" alt="" src="assets/img/card-3.webp"><p>Убираем подъезды, следим за светом и дверями. Контролируем работу лифтовой организации.</p></article><article class="cd"><div class="cd-n mono">04</div><h3>Кровля и фасад</h3><img width="1014" height="457" decoding="async" alt="" src="assets/img/card-4.webp"><p>Осматриваем крышу, чистим водостоки, зимой убираем снег и наледь. Следим за фасадом и входными группами.</p></article><article class="cd"><div class="cd-n mono">05</div><h3>Двор</h3><img width="1102" height="292" decoding="async" alt="" src="assets/img/card-5.webp"><p>Убираем территорию и вывозим мусор, следим за освещением и детскими площадками. Зимой<br>чистим и посыпаем дорожки.</p></article></div>
+      <h2 class="display">Отвечаем за дом целиком:<br><span class="mu">от подвала до двора</span></h2>
+      <p class="asm-foot">Всё, что внутри квартиры после первого крана и автомата, — зона собственника. Подскажем, к кому обратиться.</p>
+    </div>
+  </section>
+
+  <!-- 5/6 -->
+  <section class="docsec" id="docs">
+    <div class="dhead">
+      <h2 class="display">Документы</h2>
+      <p>Отчёты, акты, тарифы и графики открыты<br>для всех жителей: скачивайте без регистрации.<br>Нужного нет в списке? Позвоните<br>в диспетчерскую, пришлём на почту.</p>
+      <a class="btn" href="tel:+79195434503"><b>+7 (919) 543-45-03</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></a>
+    </div>
+    <div class="dlist"><div class="dg"><h4>Отопительный сезон</h4><a class="dr" href="#doc"><span class="dt">Паспорта готовности домов к зиме</span><span class="dm">по каждому ЖК</span><span class="dx">PDF</span><span class="dd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg></span></a><a class="dr" href="#doc"><span class="dt">Акты промывки и опрессовки</span><span class="dm">2026</span><span class="dx">PDF</span><span class="dd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg></span></a><a class="dr" href="#doc"><span class="dt">График подготовки к отопительному сезону</span><span class="dm">2026/27</span><span class="dx">PDF</span><span class="dd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg></span></a></div><div class="dg"><h4>Отчётность</h4><a class="dr" href="#doc"><span class="dt">Годовой отчёт управляющей организации</span><span class="dm">2025</span><span class="dx">PDF</span><span class="dd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg></span></a><a class="dr" href="#doc"><span class="dt">Отчёт о выполнении договора управления</span><span class="dm">по каждому ЖК</span><span class="dx">PDF</span><span class="dd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg></span></a></div><div class="dg"><h4>Для собственников</h4><a class="dr" href="#doc"><span class="dt">Размер платы за содержание жилого помещения</span><span class="dm">2026</span><span class="dx">PDF</span><span class="dd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg></span></a><a class="dr" href="#doc"><span class="dt">Типовой договор управления</span><span class="dm"></span><span class="dx">PDF</span><span class="dd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg></span></a><a class="dr" href="#doc"><span class="dt">Лицензия на управление многоквартирными домами</span><span class="dm"></span><span class="dx">PDF</span><span class="dd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg></span></a></div></div>
+  </section>
+
+  <!-- СОБЫТИЯ -->
+  <section class="events" id="events">
+    <div class="hd"><div><h2 class="display">Что во дворах</h2></div><a class="btn" href="events.html"><b>Все мероприятия</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></a></div>
+    <div class="mq" id="mq"></div>
+  </section>
+
+  <!-- НОВОСТИ -->
+  <section class="news" id="news">
+    <div class="hd"><div><h2 class="display">Новости</h2></div><a class="btn" href="news.html"><b>Все новости</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></a></div>
+    <div class="nw" id="nw"></div>
+    <div class="nw-more"><a class="btn" href="news.html"><b>Все новости</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></a></div>
+  </section>
+
+  <!-- КОНТАКТЫ / ФУТЕР -->
+  <section class="dark foot" data-dark id="contacts">
+    <div class="callrow">
+      <a class="big" href="tel:+79195434503">+7 (919) 543-45-03</a>
+      <button class="btn lt" id="leadBtnFoot" type="button"><b>Оставить заявку</b><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg></i></button>
+    </div>
+    <div class="route">
+      <div class="hot"><span class="eyebrow">круглосуточно</span><h3>Срочная проблема</h3><p>Протечка, нет воды, света или тепла, застрял лифт, запах газа. Звоните, диспетчер ответит в любое время</p><a class="mono" href="tel:+79195434503">+7 (919) 543-45-03</a></div>
+      <div><span class="eyebrow">пн–пт 08:00–17:00</span><h3>Вопрос по дому</h3><p>Уборка, ремонт в подъезде, двор, пропуска</p><a href="white/#objects">Управляющий вашего ЖК →</a></div>
+      <div><span class="eyebrow">пн–пт 08:00–17:00</span><h3>Квитанции и оплата</h3><p>Начисления, перерасчёт, показания счётчиков</p><a class="mono" href="tel:+79376565826">+7 (937) 565-82-66</a><a class="mono" href="tel:+79026510034">+7 (902) 651-00-34</a></div>
+    </div>
+    <div class="cols">
+      <div><span class="eyebrow">почта</span><a href="mailto:info@sovgorod.example">info@sovgorod.example</a></div>
+      <div><span class="eyebrow">реквизиты</span><p class="m">ООО «Современный Город»<br>ИНН 3444274930<br>КПП 344301001<br>ОГРН 1203400010550</p></div>
+      <div><span class="eyebrow">раскрытие информации</span><a href="white/#docs">Документы домов</a><a href="#">Страница УК в ГИС ЖКХ ↗</a><a href="#">Лицензия</a><a href="#">Политика конфиденциальности</a></div>
+    </div>
+    <div class="bot mono"><span>© 2026 ООО «Современный Город»</span><span>управляющая компания жилых комплексов в Волгограде</span></div>
+  </section>
+  <nav class="mbar" aria-label="Быстрые действия"><a class="call" href="tel:+79195434503" aria-label="Позвонить в диспетчерскую">Диспетчерская</a><a class="home" href="white/#objects">Мой дом</a></nav>
+</div>
+</body>
+</html>
