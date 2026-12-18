@@ -36,3 +36,10 @@
 #sg .ev:hover img{filter:brightness(1.06)}
 #sg .ev.ph::after{background:rgba(10,12,13,.4)}
 #sg .ev.ph{text-shadow:0 1px 12px rgba(0,0,0,.25)}
+
+/* 7 · новости: все карточки белые, у плашек и круглых кнопок без обводки */
+#sg .nw a:first-child{background:var(--card)}
+#sg .nw a:hover{background:var(--ink)}
+#sg .nw .tg{box-shadow:none;background:color-mix(in srgb,currentColor 8%,transparent)}
+#sg .nw .ar{border:0;background:color-mix(in srgb,currentColor 8%,transparent)}
+#sg .nw a:hover .ar{background:var(--bg);color:var(--ink)}
